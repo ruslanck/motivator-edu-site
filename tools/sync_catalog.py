@@ -116,6 +116,20 @@ def main():
     print("Источник:", source)
     for fn in FILES:
         data = fetch(source + fn)
+        # app.js: до двух повторов загрузки catalog.json при сетевом сбое (20 МБ на мобильном интернете)
+        if fn == "app.js":
+            text = data.decode("utf-8")
+            old = "fetch('./catalog.json?v=scg20261220d',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(data=>{"
+            new = ("const loadCatalog=(attempt=0)=>fetch('./catalog.json?v=scg20261220d',{cache:'no-cache'})"
+                   ".then(r=>{if(!r.ok)throw Error('catalog');return r.json()})"
+                   ".catch(err=>{if(attempt<2)return new Promise(res=>setTimeout(res,700*(attempt+1))).then(()=>loadCatalog(attempt+1));throw err});"
+                   "loadCatalog().then(data=>{")
+            if old in text:
+                text = text.replace(old, new, 1)
+                print("  app.js: добавлен повтор загрузки данных каталога")
+            else:
+                print("  app.js: шаблон загрузки не найден — оставлен без изменений")
+            data = text.encode("utf-8")
         with open(os.path.join(DST, fn), "wb") as f:
             f.write(data)
         print("  %-28s %8.1f KB" % (fn, len(data) / 1024))
