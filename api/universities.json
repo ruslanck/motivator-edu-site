@@ -1,0 +1,170 @@
+{
+  "source": "https://motivator-edu.ru/universities.html",
+  "country": "Китай",
+  "languageOfInstruction": "Английский (по данным компании)",
+  "lastUpdated": "2026-12-30",
+  "note": "Описания приведены по публикациям Motivator Global Education. Условия приёма, стоимость, стипендии и язык конкретной программы меняются от набора к набору — проверяйте на официальном сайте университета.",
+  "universities": [
+    {
+      "id": "bfu",
+      "name": "Пекинский университет лесного хозяйства",
+      "nameEn": "Beijing Forestry University",
+      "country": "Китай",
+      "levels": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "levelsRu": [
+        "Бакалавриат",
+        "Магистратура",
+        "PhD",
+        "Стипендии"
+      ],
+      "language": "Английский",
+      "description": "Классическое китайское образование по доступной цене. Программы на английском языке: бакалавриат, магистратура и PhD. Обучение в кампусе в центре Пекина и стипендии для иностранных студентов.",
+      "url": "https://motivator-edu.ru/universities.html#uni-bfu",
+      "logo": "https://motivator-edu.ru/assets/img/universities/beijing-forestry.png",
+      "logoNote": null
+    },
+    {
+      "id": "huangshan",
+      "name": "Университет Хуаншаня",
+      "nameEn": "Huangshan University",
+      "country": "Китай",
+      "levels": [
+        "bachelor",
+        "master"
+      ],
+      "levelsRu": [
+        "Бакалавриат",
+        "Магистратура"
+      ],
+      "language": "Английский",
+      "description": "Качественное образование в одном из самых живописных регионов Китая. Программы полностью на английском языке: бакалавриат и магистратура. Учёба в окружении гор Хуаншань — и диплом, признанный в мире.",
+      "url": "https://motivator-edu.ru/universities.html#uni-huangshan",
+      "logo": "https://motivator-edu.ru/assets/img/universities/huangshan.png",
+      "logoNote": null
+    },
+    {
+      "id": "zisu",
+      "name": "Чжэцзянский университет иностранных языков",
+      "nameEn": "Zhejiang International Studies University",
+      "country": "Китай",
+      "levels": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "levelsRu": [
+        "Бакалавриат",
+        "Магистратура",
+        "PhD"
+      ],
+      "language": "Английский",
+      "description": "Один из ведущих языковых вузов Китая с доступной стоимостью обучения. Более 100 программ на английском языке: бакалавриат, магистратура и PhD. Здесь язык становится профессией.",
+      "url": "https://motivator-edu.ru/universities.html#uni-zisu",
+      "logo": null,
+      "logoNote": "Официальный логотип не используется: на странице показана монограмма."
+    },
+    {
+      "id": "nanchang",
+      "name": "Наньчанский педагогический университет",
+      "nameEn": "Nanchang Normal University",
+      "country": "Китай",
+      "levels": [
+        "bachelor",
+        "master"
+      ],
+      "levelsRu": [
+        "Бакалавриат",
+        "Магистратура"
+      ],
+      "language": "Английский",
+      "description": "Классическое педагогическое образование. Программы на английском языке для бакалавриата и магистратуры. Здесь готовят учителей, которых ждут в школах по всему миру.",
+      "url": "https://motivator-edu.ru/universities.html#uni-nanchang",
+      "logo": null,
+      "logoNote": "Официальный логотип не используется: на странице показана монограмма."
+    },
+    {
+      "id": "jiangsu",
+      "name": "Педагогический университет Цзянсу",
+      "nameEn": "Jiangsu Normal University",
+      "country": "Китай",
+      "levels": [
+        "bachelor",
+        "master"
+      ],
+      "levelsRu": [
+        "Бакалавриат",
+        "Магистратура"
+      ],
+      "language": "Английский",
+      "description": "Качественное образование по доступной цене в одном из самых культурных регионов Китая. Программы на английском языке: бакалавриат и магистратура. Учёба в окружении древних каналов и садов Сучжоу — и диплом, признанный в мире.",
+      "url": "https://motivator-edu.ru/universities.html#uni-jiangsu",
+      "logo": "https://motivator-edu.ru/assets/img/universities/jiangsu-normal.png",
+      "logoNote": null
+    },
+    {
+      "id": "hunan",
+      "name": "Хунаньский технологический институт",
+      "nameEn": "Hunan Institute of Technology",
+      "country": "Китай",
+      "levels": [
+        "bachelor",
+        "master"
+      ],
+      "levelsRu": [
+        "Бакалавриат",
+        "Магистратура"
+      ],
+      "language": "Английский",
+      "description": "Один из ведущих инженерных вузов региона. Программы на английском языке: бакалавриат и магистратура. Диплом признан Министерством образования Китая и подтверждается в России.",
+      "url": "https://motivator-edu.ru/universities.html#uni-hunan",
+      "logo": "https://motivator-edu.ru/assets/img/universities/hunan-tech.png",
+      "logoNote": null
+    },
+    {
+      "id": "neusoft",
+      "name": "Университет Чэнду Неусофт",
+      "nameEn": "Chengdu Neusoft University",
+      "country": "Китай",
+      "levels": [
+        "bachelor",
+        "master"
+      ],
+      "levelsRu": [
+        "Бакалавриат",
+        "Магистратура",
+        "IT"
+      ],
+      "language": "Английский",
+      "description": "Современное ИТ-образование по доступной цене в одном из самых быстроразвивающихся регионов Китая. Программы полностью на английском языке, включая бакалавриат и магистратуру. Учёба в атмосфере технологического прогресса — и диплом, признанный в мире.",
+      "url": "https://motivator-edu.ru/universities.html#uni-neusoft",
+      "logo": "https://motivator-edu.ru/assets/img/universities/chengdu-neusoft.png",
+      "logoNote": null
+    },
+    {
+      "id": "nufe",
+      "name": "Нанкинский университет финансов и экономики",
+      "nameEn": "Nanjing University of Finance and Economics",
+      "country": "Китай",
+      "levels": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "levelsRu": [
+        "Бакалавриат",
+        "Магистратура",
+        "PhD",
+        "Экономика"
+      ],
+      "language": "Английский",
+      "description": "Качественное экономическое образование в одном из ведущих образовательных центров Китая. Более 100 программ полностью на английском языке: бакалавриат, магистратура и PhD. Учёба в Нанкине — городе с богатой историей и сильной академической средой — и диплом, признанный в мире.",
+      "url": "https://motivator-edu.ru/universities.html#uni-nufe",
+      "logo": "https://motivator-edu.ru/assets/img/universities/nanjing-finanse.png",
+      "logoNote": null
+    }
+  ]
+}

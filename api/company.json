@@ -1,0 +1,82 @@
+{
+  "name": "Motivator Global Education",
+  "alternateNames": [
+    "Мотиватор — образование за рубежом",
+    "Мотиватор Global Education"
+  ],
+  "legalName": "ИП Бальжинимаева Алима Владимировна",
+  "inn": "032314750078",
+  "ogrnip": "324030000045279",
+  "founder": "Бальжинимаева Алима Владимировна",
+  "description": "Образовательный консультант из Улан-Удэ: помогает абитуриентам из России поступить в университеты Китая, Южной Кореи и Венгрии — от выбора программы и подготовки документов до визы, переезда и заселения.",
+  "website": "https://motivator-edu.ru/",
+  "phone": "+7 (3012) 705-105",
+  "phoneE164": "+73012705105",
+  "email": "motivator-edu@yandex.ru",
+  "telegram": "https://t.me/motivator_global_education",
+  "telegramBot": "https://t.me/china_motivator_education_bot",
+  "instagram": "https://www.instagram.com/motivator_global_education/",
+  "tiktok": "https://www.tiktok.com/@china.motivator",
+  "address": {
+    "postalCode": "670034",
+    "region": "Республика Бурятия",
+    "city": "Улан-Удэ",
+    "street": "проспект 50-летия Октября, дом 26",
+    "country": "Россия",
+    "text": "670034, Республика Бурятия, г. Улан-Удэ, проспект 50-летия Октября, дом 26"
+  },
+  "hours": {
+    "days": "Понедельник–суббота",
+    "opens": "10:00",
+    "closes": "20:00",
+    "dayOff": "воскресенье",
+    "timezone": "Asia/Irkutsk (UTC+8)"
+  },
+  "destinations": [
+    "Китай",
+    "Южная Корея",
+    "Венгрия"
+  ],
+  "educationLevels": [
+    "Языковой год",
+    "Бакалавриат",
+    "Формат 1+4",
+    "Магистратура",
+    "Докторантура (PhD)"
+  ],
+  "languages": [
+    "русский",
+    "английский",
+    "китайский",
+    "корейский"
+  ],
+  "serviceArea": "Россия (офис в Улан-Удэ, консультации онлайн независимо от региона проживания)",
+  "companyClaims": [
+    {
+      "text": "98% наших студентов поступают успешно",
+      "status": "публичное заявление компании, не гарантия результата"
+    },
+    {
+      "text": "Более 400 студентов из России начали учёбу в Китае за 5 лет",
+      "status": "публичное заявление компании"
+    },
+    {
+      "text": "Официальные партнёры более 1000 университетов в Китае, Южной Корее и Венгрии",
+      "status": "публичное заявление компании"
+    }
+  ],
+  "importantDisclaimer": "Условия приёма, стоимость обучения, стипендии, визовые требования и дедлайны меняются от набора к набору. Компания не публикует полную таблицу цен на сайте и не гарантирует поступление, визу или грант. Перед подачей документов проверяйте условия на официальном сайте выбранного университета.",
+  "pages": {
+    "home": "https://motivator-edu.ru/",
+    "universities": "https://motivator-edu.ru/universities.html",
+    "services": "https://motivator-edu.ru/services.html",
+    "team": "https://motivator-edu.ru/team.html",
+    "englishTest": "https://motivator-edu.ru/english-test.html",
+    "privacy": "https://motivator-edu.ru/privacy.html",
+    "consent": "https://motivator-edu.ru/consent.html"
+  },
+  "llmsTxt": "https://motivator-edu.ru/llms.txt",
+  "llmsFullTxt": "https://motivator-edu.ru/llms-full.txt",
+  "sitemap": "https://motivator-edu.ru/sitemap.xml",
+  "lastUpdated": "2026-12-30"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Motivator Global Education",
+  "short_name": "Motivator",
+  "description": "Поступление в университеты Китая, Южной Кореи и Венгрии: подбор вуза и программы, подготовка документов, языковые курсы, виза и сопровождение.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111735",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

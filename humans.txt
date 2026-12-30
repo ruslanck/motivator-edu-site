@@ -1,0 +1,12 @@
+/* TEAM */
+Организация: Motivator Global Education (ИП Бальжинимаева Алима Владимировна)
+Город: Улан-Удэ, Республика Бурятия, Россия
+Сайт: https://motivator-edu.ru/
+Email: motivator-edu@yandex.ru
+Telegram: https://t.me/motivator_global_education
+
+/* SITE */
+Язык: Русский
+Обновлено: 2026-12-30
+Шрифты: Montserrat, Inter (SIL Open Font License 1.1)
+Технологии: статический сайт HTML5 + CSS3 + JavaScript без внешних библиотек
