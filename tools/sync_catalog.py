@@ -103,6 +103,9 @@ def patch_html(html):
                         '<a href="../index.html">На основной сайт</a>')
     html = html.replace('<a class="brand" href="./" aria-label="Мотиватор, главная">', '<a class="brand" href="../index.html" aria-label="Мотиватор, главная">')
     html = html.replace('<a class="brand" href="./">', '<a class="brand" href="../index.html">')
+
+    # 5. Своя версия app.js в ссылке — чтобы после обновлений браузеры не держали старый кэш
+    html = re.sub(r"\./app\.js\?v=[^\"]+", "./app.js?v=motivator-2", html)
     return html
 
 
@@ -129,6 +132,12 @@ def main():
                 print("  app.js: добавлен повтор загрузки данных каталога")
             else:
                 print("  app.js: шаблон загрузки не найден — оставлен без изменений")
+            # Бейдж «SCG ID: …» → «ID: …»
+            old_badge = "'<span class=\"source-id\" aria-label=\"Идентификатор SCG '+esc(id)+'\">SCG ID: '+esc(id)+'</span>'"
+            new_badge = "'<span class=\"source-id\" aria-label=\"Идентификатор '+esc(id)+'\">ID: '+esc(id)+'</span>'"
+            if old_badge in text:
+                text = text.replace(old_badge, new_badge, 1)
+                print("  app.js: бейдж «SCG ID» заменён на «ID»")
             data = text.encode("utf-8")
         with open(os.path.join(DST, fn), "wb") as f:
             f.write(data)

@@ -23,7 +23,7 @@ function safeUrl(value){try{
 }catch{return ''}}
 function officialLink(href,label,cls=''){const url=safeUrl(href);return url?'<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':''}
 function scgId(p){return [p.scgId,p.id].map(str).find(v=>/^\d+$/.test(v))||''}
-function sourceBadge(p){const id=scgId(p);return id?'<span class="source-id" aria-label="Идентификатор SCG '+esc(id)+'">SCG ID: '+esc(id)+'</span>':''}
+function sourceBadge(p){const id=scgId(p);return id?'<span class="source-id" aria-label="Идентификатор '+esc(id)+'">ID: '+esc(id)+'</span>':''}
 function translate(k,value){const s=str(value); if(k==='intake')return s.replace(/\bSpring\b/gi,'весна').replace(/\b(Fall|Autumn)\b/gi,'осень').replace(/\bSummer\b/gi,'лето').replace(/\bWinter\b/gi,'зима');if(k==='scholarship')return s.replace(/^type\s+/i,'Тип ');return terms[k]?.[s.toLowerCase()]||s}
 function number(v){if(v==null||str(v)==='')return null;const p=str(v).replace(/[\s,]/g,'');const n=Number(p);return Number.isFinite(n)&&n>=0?n:null}
 function displayDate(s){if(!s)return '';const time=Date.parse(s);return Number.isFinite(time)?dateFmt.format(time):str(s)}
