@@ -562,19 +562,20 @@ figure {
   color: #fff;
 }
 
+/* Важно: у .header не должно быть backdrop-filter / transform / filter —
+   иначе он становится containing block для position: fixed и мобильное меню
+   перестаёт выезжать на весь экран (остаётся только размытый фон). */
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.94);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: #ffffff;
   border-bottom: 1px solid transparent;
   transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .header.is-scrolled {
-  background: rgba(255, 255, 255, 0.97);
+  background: #ffffff;
   border-bottom-color: var(--line-2);
   box-shadow: 0 14px 34px -24px rgba(17, 23, 53, 0.4);
 }
@@ -666,6 +667,8 @@ figure {
 }
 
 .burger {
+  position: relative;
+  z-index: 120;
   display: none;
   flex-direction: column;
   align-items: center;
@@ -3971,26 +3974,50 @@ textarea.field__input {
     bottom: 0;
     z-index: 99;
     width: min(380px, 90vw);
+    height: auto;
     margin: 0;
-    padding: 28px 26px 32px;
+    padding: 92px 26px calc(28px + env(safe-area-inset-bottom, 0px));
     background: #fff;
     box-shadow: -30px 0 70px -40px rgba(8, 11, 28, 0.6);
     transform: translateX(105%);
-    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+    visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.35s ease;
     overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
   }
 
   .nav.is-open {
     transform: translateX(0);
+    visibility: visible;
+  }
+
+  /* Когда меню открыто: шапка становится прозрачной, логотип и кнопка скрываются,
+     крестик-бургер остаётся поверх панели и закрывает её повторным нажатием. */
+  .header__logo,
+  .header__actions .btn {
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  body.menu-open .header {
+    background: transparent;
+    border-bottom-color: transparent;
+    box-shadow: none;
+  }
+
+  body.menu-open .header__logo,
+  body.menu-open .header__actions .btn {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .nav__list {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    margin-top: 34px;
+    margin-top: 0;
   }
 
   .nav__list li {
@@ -3999,7 +4026,8 @@ textarea.field__input {
 
   .nav__link {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 9px;
     width: 100%;
     padding: 16px 2px;
     font-size: 16.5px;
