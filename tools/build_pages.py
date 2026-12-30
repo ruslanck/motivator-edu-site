@@ -18,6 +18,8 @@ UNI = 'universities/'
 CHINA = 'china/'
 ALL = 'catalog/programs/'
 PAGES = {}
+snapshot = ''
+verification_meta = {}
 TITLES = set()
 DESCRIPTIONS = set()
 PAGE_SIZE = 80
@@ -39,8 +41,49 @@ def links(items):
     return '<div class="links">' + ''.join(link(path, text) for path, text in items) + '</div>'
 
 
+TRUST = {
+    'confirmed': ('Подтверждено', 'Подтверждено источником Study in China Global'),
+    'derived': ('Расчёт', 'Расчёт или пояснение каталога на основе данных источника'),
+    'reference': ('Справочно', 'Справочная информация каталога, не подтверждение источника'),
+    'missing': ('Не указано', 'Не указано в источнике'),
+    'check': ('Проверить', 'Требует проверки в вузе'),
+}
+
+
+def trust_badge(status=None):
+    status = status if status in TRUST else 'missing'
+    short, title = TRUST[status]
+    return f'<span class="trust trust--{status}" title="{h(title)}">{short}</span>'
+
+
 def facts(items):
-    return '<dl>' + ''.join(f'<dt>{h(k)}</dt><dd>{h(v)}</dd>' for k, v in items if v or v == 0) + '</dl>'
+    rows = []
+    for item in items:
+        k, v = item[:2]
+        if not v and v != 0:
+            continue
+        rows.append(f'<dt><span>{h(k)}</span>' + (trust_badge(item[2]) if len(item) > 2 else '') + f'</dt><dd>{h(v)}</dd>')
+    return '<dl>' + ''.join(rows) + '</dl>'
+
+
+def field(p, key, default='missing'):
+    return p.get('trust', {}).get(key, default)
+
+
+def trust_panel(p, meta):
+    counts = Counter(p.get('trust', {}).values())
+    parts = []
+    for status in ('confirmed', 'derived', 'reference', 'missing', 'check'):
+        if counts[status]:
+            parts.append(trust_badge(status) + ' ' + str(counts[status]))
+    checked = meta.get('checkedAt')
+    date_text = ''
+    if checked:
+        date_text = ' на ' + day(checked)
+    return ('<section class="trust-panel" aria-label="Достоверность данных"><h2>Достоверность данных</h2>'
+            f'<p>Параметры карточки сверены с источником Study in China Global{date_text}.</p>'
+            + ('<p class="trust-summary">' + ' · '.join(parts) + '</p>' if parts else '')
+            + '<p class="trust-note">Русскоязычные названия — перевод оригинала. Значение «Не указано» означает, что источник не приводит условие: каталог не дополняет его предположениями.</p></section>')
 
 
 def fmt(value):
@@ -177,32 +220,56 @@ def program_page(p, u, related):
     level = p.get('programType') or p['degree']
     title = f'{name} — {level}, {p["cityRu"]} · ID {uid}'
     desc = f'{name}, {u["nameRu"]}. {p["intake"]}, язык: {p["language"].lower()}. {tuition(p)} без стипендии. Подача до {day(p["deadline"])}. ID {uid}.'
-    body = f'<p lang="en">{h(p["title"])}</p><p>{link(u["path"], u["nameRu"])} · {link(CHINA + slug(p["city"]) + "/", p["cityRu"])}</p>'
-    body += facts([('Уровень', level), ('Направление', p['subject']), ('Язык преподавания', p['language']),
-                   ('Набор', p['intake']), ('Продолжительность', p['duration']),
-                   ('Подать заявку до', day(p['deadline'])), ('Возраст', f'{p["minAge"]}–{p["maxAge"]} лет')])
-    costs = [('Без стипендии', tuition(p)), ('Финансирование', p['scholarship'])]
-    if p.get('scholarshipTuitionCny') is not None:
-        costs.append(('При получении стипендии', price(p['scholarshipTuitionCny'], p['scholarshipTuitionUnit'])))
-    costs.append(('Срок стипендии', p.get('scholarshipDuration')))
+    body = (f'<p lang="en">{h(p["title"])} {trust_badge(field(p, "title"))}</p>'
+            f'<p>{link(u["path"], u["nameRu"])} {trust_badge(field(p, "university"))} · '
+            f'{link(CHINA + slug(p["city"]) + "/", p["cityRu"])} {trust_badge(field(p, "city"))}</p>')
+    body += trust_panel(p, verification_meta)
+    body += facts([('Уровень', level, field(p, 'programType') if p.get('programType') else field(p, 'degree')),
+                   ('Направление', p['subject'], field(p, 'subject')),
+                   ('Город', p['cityRu'], field(p, 'city')), ('Провинция', p['province'], field(p, 'province')),
+                   ('Язык преподавания', p['language'], field(p, 'language')),
+                   ('Набор', p['intake'], field(p, 'intake')), ('Продолжительность', p['duration'], field(p, 'duration')),
+                   ('Подать заявку до', day(p['deadline']), field(p, 'deadline')),
+                   ('Возраст', f'{p["minAge"]}–{p["maxAge"]} лет', field(p, 'age'))])
+    costs = [('Без стипендии', tuition(p), field(p, 'tuitionCny'))]
+    if p.get('scholarshipTuitionCny') is not None or p['scholarship'] != 'Платное обучение':
+        costs.append(('При получении стипендии', price(p['scholarshipTuitionCny'], p['scholarshipTuitionUnit'])
+                      if p.get('scholarshipTuitionCny') is not None else 'Не указано в источнике', field(p, 'scholarshipTuitionCny')))
+    costs.append(('Финансирование', p['scholarship'], field(p, 'scholarship')))
+    if p.get('scholarshipDuration'):
+        costs.append(('Срок стипендии', p['scholarshipDuration'], field(p, 'scholarshipDuration')))
     for fee in p.get('fees', []):
         if fee.get('amount') is None:
             continue
         text = price(fee['amount'], fee.get('unit', ''))
         if fee.get('maxAmount') is not None:
             text = fmt(fee['amount']) + '–' + price(fee['maxAmount'], fee.get('unit', ''))
-        costs.append((fee['label'], text))
+        costs.append((fee['label'], text, field(p, 'fees')))
     body += '<h2>Стоимость обучения и расходы</h2>' + facts(costs)
+    if not any(fee.get('amount') is not None for fee in p.get('fees', [])):
+        body += '<p>' + trust_badge('missing') + ' Проживание и дополнительные сборы не указаны в источнике.</p>'
     if p.get('feeNote'):
-        body += f'<p>{h(p["feeNote"])}</p>'
-    body += '<h2>Требования к поступлению</h2>' + facts([
-        ('Язык', p.get('languageRequirement')), ('Образование', p.get('educationNote')),
-        ('Возрастные условия', p.get('ageNote')), ('Место подачи', p.get('locationRule')),
-        ('Поездки в Китай', p.get('visitRule')), ('Приём только из', ', '.join(p.get('allowedRegions', []))),
-        ('Приём закрыт для', ', '.join(p.get('excludedRegions', [])))])
-    if p.get('admissionDocs'):
-        body += '<h3>Документы</h3><ul>' + ''.join(f'<li>{h(doc)}</li>' for doc in p['admissionDocs']) + '</ul>'
-    body += f'<p>Данные каталога на {day(snapshot)}. ID: {uid}.</p>' + links(related)
+        body += '<p class="comment">' + trust_badge(field(p, 'feeNote')) + ' ' + h(p['feeNote']) + '</p>'
+    req = [
+        ('Язык', p.get('languageRequirement') or 'Не указано в источнике', field(p, 'languageRequirement')),
+        ('Образование', p.get('educationNote') or 'Не указано в источнике', field(p, 'educationNote')),
+        ('Возрастные условия', p.get('ageNote'), field(p, 'ageNote')),
+        ('Место подачи', p.get('locationRule'), field(p, 'locationRule')),
+        ('Поездки в Китай', p.get('visitRule'), field(p, 'visitRule')),
+        ('Приём только из', ', '.join(p.get('allowedRegions', [])), field(p, 'allowedRegions')),
+        ('Приём закрыт для', ', '.join(p.get('excludedRegions', [])), field(p, 'excludedRegions'))]
+    body += '<h2>Требования к поступлению</h2>' + facts(req)
+    docs = p.get('admissionDocs') or []
+    if docs:
+        body += '<h3>Документы ' + trust_badge(field(p, 'admissionDocs')) + '</h3><ul>' + ''.join(f'<li>{h(doc)}</li>' for doc in docs) + '</ul>'
+    else:
+        body += '<h3>Документы ' + trust_badge('missing') + '</h3><p>' + trust_badge('missing') + ' Список документов в источнике не указан.</p>'
+    if p.get('admissionNote'):
+        body += '<p class="comment">' + trust_badge(field(p, 'admissionNote')) + ' ' + h(p['admissionNote']) + '</p>'
+    if verification_meta.get('checkedAt'):
+        body += f'<p>Данные каталога на {day(snapshot)}; проверка выполнена {day(verification_meta["checkedAt"])}. ID: {uid}.</p>' + links(related)
+    else:
+        body += f'<p>Данные каталога на {day(snapshot)}. ID: {uid}.</p>' + links(related)
     schema = {'@type': 'Course', 'identifier': uid, 'alternateName': p['title'],
               'provider': dict(school_schema(u), name=u['nameRu'], url=BASE + u['path']),
               'educationalLevel': p['degree'], 'inLanguage': p['language'],
@@ -213,9 +280,10 @@ def program_page(p, u, related):
 
 
 def generate():
-    global snapshot
+    global snapshot, verification_meta
     data = json.loads((ROOT / CAT / 'catalog.json').read_bytes())
     snapshot = data['asOf']
+    verification_meta = data.get('verificationMeta', {})
     schools = {u['scgCode']: u for u in data['universities']}
     slugs = Counter(map(slug, schools))
     names = Counter(u['nameRu'] for u in schools.values())

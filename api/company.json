@@ -79,23 +79,38 @@
   "llmsTxt": "https://ruslanck.github.io/motivator-edu-site/llms.txt",
   "llmsFullTxt": "https://ruslanck.github.io/motivator-edu-site/llms-full.txt",
   "sitemap": "https://ruslanck.github.io/motivator-edu-site/sitemap.xml",
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "catalog": {
     "url": "https://ruslanck.github.io/motivator-edu-site/catalog/",
     "data": "https://ruslanck.github.io/motivator-edu-site/catalog/catalog.json",
     "name": "Учёба в Китае — каталог программ обучения",
     "description": "Интерактивный каталог программ обучения в Китае: поиск, фильтры, сравнение программ, подбор по параметрам. Показаны только актуальные наборы.",
-    "asOf": "2026-12-30",
-    "archiveFilteredAt": "2026-12-30",
-    "activePrograms": 8448,
-    "archivedProgramsRemoved": 7923,
+    "asOf": "2026-12-31",
+    "archiveFilteredAt": "2026-12-31",
+    "activePrograms": 8388,
+    "archivedProgramsRemoved": 7983,
     "archivedBreakdown": {
       "closedAdmission": 7811,
-      "deadlinePassed": 112
+      "deadlinePassed": 172
     },
     "universities": 1413,
-    "universitiesWithActivePrograms": 197,
-    "profiles": 2207,
-    "note": "Архивные программы (закрытый приём и прошедшие сроки подачи) скрыты из каталога. Условия, сроки и стоимость могут меняться; часть цен указана с учётом стипендии. Перед подачей проверяйте требования в выбранном вузе."
+    "universitiesWithActivePrograms": 189,
+    "profiles": 871,
+    "note": "Архивные программы (закрытый приём и прошедшие сроки подачи) скрыты из каталога. Данные сверены с Study in China Global 31.12.2026; у каждого параметра указан статус достоверности. Условия, сроки и стоимость могут меняться — перед подачей проверяйте требования в выбранном вузе.",
+    "verifiedAt": "2026-12-31",
+    "verification": {
+      "source": "Study in China Global",
+      "sourceUrl": "https://apply.studyinchinaglobal.com/",
+      "programsChecked": 8388,
+      "fieldsChecked": 177965,
+      "statusTotals": {
+        "confirmed": 173088,
+        "derived": 24,
+        "missing": 3037,
+        "reference": 1814,
+        "check": 2
+      },
+      "note": "Статус каждого параметра указан в programs[].trust; описание статусов — в verificationMeta.statuses и api/catalog-audit.json"
+    }
   }
 }

@@ -12,3 +12,8 @@
 .admit-box .admit-source a{color:#07558a;text-decoration:underline;text-underline-offset:.12em}
 @media(max-width:540px){.admit-box{padding:.85rem}.admit-box .admit-field{grid-template-columns:minmax(0,1fr);gap:.13rem}.admit-box .admit-field dt{font-size:.875rem}}
 
+
+/* Verification status on each admission parameter */
+.admit-box .admit-field dt{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.admit-box h4{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.admit-box .admit-note .trust,.admit-box .admit-source .trust{vertical-align:middle}

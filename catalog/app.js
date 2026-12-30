@@ -46,6 +46,25 @@ function archiveStatus(p,today=todayInChina()){
  return explicit==='archived'||p.archived===true?'archived':''
 }
 function archiveBadge(status){return status?'<span class="tag archive-tag">Архив</span>':''}
+const trustLabels={confirmed:{short:'Подтверждено',label:'Подтверждено источником Study in China Global'},derived:{short:'Расчёт',label:'Расчёт или пояснение каталога на основе данных источника'},reference:{short:'Справочно',label:'Справочная информация каталога, не подтверждение источника'},missing:{short:'Не указано',label:'Не указано в источнике'},check:{short:'Проверить',label:'Требует проверки в вузе'}};
+function trustStatus(p,key){return str(p?.trust?.[key])||'missing'}
+function trustBadge(status){const t=trustLabels[status]||trustLabels.missing;return '<span class="trust trust--'+esc(status||'missing')+'" title="'+esc(t.label)+'">'+esc(t.short)+'</span>'}
+function verificationBadge(p){
+ const t=p?.trust||{};if(!Object.keys(t).length)return '';
+ const checked=state.data?.verificationMeta?.checkedAt;
+ if(Object.values(t).includes('check'))return '<span class="trust trust--check" title="В карточке есть параметры, требующие проверки">Проверить</span>';
+ return '<span class="trust trust--confirmed" title="Данные сверены с Study in China Global'+(checked?' на '+esc(checked):'')+'">Проверено</span>';
+}
+function verificationPanel(p){
+ const t=p?.trust||{};const count={};for(const s of Object.values(t))count[s]=(count[s]||0)+1;
+ const meta=state.data?.verificationMeta||{};
+ const parts=['confirmed','derived','reference','missing','check'].filter(s=>count[s]).map(s=>'<span class="trust trust--'+s+'">'+esc(trustLabels[s].short)+'</span> '+count[s]);
+ const checkedOn=meta.checkedAt?esc(displayDate(meta.checkedAt).replace(/\.$/,'')):'';
+ return '<section class="trust-panel" aria-label="Достоверность данных"><h3>Достоверность данных</h3>'+
+  '<p>Параметры карточки сверены с источником Study in China Global'+(checkedOn?' на '+checkedOn:'')+'.</p>'+
+  (parts.length?'<p class="trust-summary">'+parts.join(' · ')+'</p>':'')+
+  '<p class="trust-note">Русскоязычные названия — перевод оригинала. Значение «Не указано» означает, что источник не приводит условие: каталог не дополняет его предположениями.</p></section>';
+}
 function unit(v){return ({year:'в год',annual:'в год','per year':'в год','/year':'в год','/ year':'в год',semester:'за семестр','per semester':'за семестр','/semester':'за семестр','/ semester':'за семестр',month:'в месяц','per month':'в месяц','/month':'в месяц','год':'в год','семестр':'за семестр','месяц':'в месяц','программа':'за программу',program:'за программу','one-time':'разово',once:'разово'}[str(v).toLowerCase()]||str(v)).replace(/^(?:CNY|RMB)\s*/i,'')}
 function normalize(p,i,tab){const isUni=tab==='universities';const original=str(isUni?p.name:p.title);const translated=str(isUni?p.nameRu:p.titleRu);const location=str(p.cityRu||p.city);const uni=str(p.universityRu||p.university); const title=translated||original||(isUni?'Университет':'Программа обучения');
  const type=translate('degree',p.programType||p.degree);
@@ -262,15 +281,16 @@ function costBreakdown(p){
  const housing=fees.filter(f=>/общежити|проживани|accommodat|dormit/i.test(f.labelRu||f.label||''));
  const other=fees.filter(f=>!housing.includes(f));
  const feeValue=f=>number(f.maxAmount)!==null?num.format(number(f.amount))+'–'+formatPrice(number(f.maxAmount),f.unit):formatPrice(number(f.amount),f.unit);
- const showFee=f=>[f.labelRu||f.label||'Сбор',feeValue(f)];
- const entries=[...(p.tuition==null?[]:[['Обучение без стипендии',formatPrice(p.tuition,p.tuitionUnit)]]),
- ...(p.scholarshipTuition==null?[]:[['Обучение при получении стипендии',formatPrice(p.scholarshipTuition,p.scholarshipTuitionUnit)]]),
+ const feeTrust=trustStatus(p,'fees');
+ const showFee=f=>[f.labelRu||f.label||'Сбор',feeValue(f),feeTrust];
+ const entries=[...(p.tuition==null?[['Обучение без стипендии','Не указано в источнике',trustStatus(p,'tuitionCny')]]:[['Обучение без стипендии',formatPrice(p.tuition,p.tuitionUnit),trustStatus(p,'tuitionCny')]]),
+ ...(p.scholarshipTuition!=null?[['Обучение при получении стипендии',formatPrice(p.scholarshipTuition,p.scholarshipTuitionUnit),trustStatus(p,'scholarshipTuitionCny')]]:(p.scholarship==='Платное обучение'?[]:[['Обучение при получении стипендии','Не указано в источнике',trustStatus(p,'scholarshipTuitionCny')]])),
  ...housing.map(showFee),...other.map(showFee)];
- const missing=[...(p.tuition==null?['обучение']:[]),...(!housing.length?['проживание']:[]),...(!other.length?['дополнительные сборы']:[])];
- return '<section class="costs"><h3>Стоимость по пунктам</h3>'+(entries.length?'<dl>'+entries.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>':'')+
- (missing.length?'<small>В расчёт не входят неподтверждённые суммы: '+missing.join(', ')+'. Это не означает, что они равны нулю.</small>':'')+
- (p.feeNote?'<small>'+esc(p.feeNote)+'</small>':'')+
- (safeUrl(p.feeSource)?'<small>'+officialLink(p.feeSource,'Источник тарифов')+'</small>':'')+'</section>';
+ const missing=[...(!housing.length?['проживание']:[]),...(!other.length?['дополнительные сборы']:[])];
+ return '<section class="costs"><h3>Стоимость по пунктам</h3>'+(entries.length?'<dl>'+entries.map(([k,v,s])=>'<dt><span>'+esc(k)+'</span>'+trustBadge(s)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>':'')+
+ (missing.length?'<small>'+trustBadge('missing')+' Не указаны в источнике и не включены в расчёт: '+missing.join(', ')+'. Это не означает, что они равны нулю.</small>':'')+
+ (p.feeNote?'<small>'+trustBadge(trustStatus(p,'feeNote'))+' '+esc(p.feeNote)+'</small>':'')+
+ (safeUrl(p.feeSource)?'<small>'+trustBadge('reference')+' '+officialLink(p.feeSource,'Источник тарифов')+'</small>':'')+'</section>';
 }
 function row(p,i=0,today=todayInChina()){
  const uni=isUniversity(p),type=uni?institutionType(p):p.programType,status=uni?'':archiveStatus(p,today);
@@ -285,8 +305,8 @@ function row(p,i=0,today=todayInChina()){
   content+=(p.intro?'<p class="campus-teaser">'+esc(p.intro)+'</p>':'')+
     (first.length?'<div class="course-peek"><span class="section-kicker">Программы каталога</span>'+first.join('')+'</div>':'');
  }
- return '<article class="card'+(uni?' campus-card':'')+'" style="--step:'+Math.min(i%6,5)+'"><div class="card-top"><span class="card-icon">'+icon(uni?'uni':'cap')+'</span><span class="card-badges">'+sourceBadge(p)+(type?'<span class="tag">'+esc(type)+'</span>':'')+archiveBadge(status)+'</span></div><h3>'+title+'</h3>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+content+
- '<div class="card-foot">'+(uni?'<span class="campus-count">'+esc(count)+'</span>':'<div class="price">'+(p.tuition!=null?esc(formatPrice(p.tuition,p.tuitionUnit)):'<span class="secondary">Тариф не опубликован</span>')+(p.scholarshipTuition!=null?'<span class="secondary conditional">При получении стипендии: '+esc(formatPrice(p.scholarshipTuition,p.scholarshipTuitionUnit))+'</span>':'')+'</div>')+
+ return '<article class="card'+(uni?' campus-card':'')+'" style="--step:'+Math.min(i%6,5)+'"><div class="card-top"><span class="card-icon">'+icon(uni?'uni':'cap')+'</span><span class="card-badges">'+sourceBadge(p)+(uni?'':verificationBadge(p))+(type?'<span class="tag">'+esc(type)+'</span>':'')+archiveBadge(status)+'</span></div><h3>'+title+'</h3>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+content+
+ '<div class="card-foot">'+(uni?'<span class="campus-count">'+esc(count)+'</span>':'<div class="price">'+(p.tuition!=null?esc(formatPrice(p.tuition,p.tuitionUnit)):'<span class="secondary">Не указано в источнике</span>')+(p.scholarshipTuition!=null?'<span class="secondary conditional">При получении стипендии: '+esc(formatPrice(p.scholarshipTuition,p.scholarshipTuitionUnit))+'</span>':'')+'</div>')+
  recordLink(p,uni?'В профиль':'Подробнее','button ghost',' aria-label="Подробнее: '+esc(p.title)+'"')+'</div>'+(uni?'':MotivatorCompare.button(p))+'</article>'
 }
 function groupText(n,forms){const r=n%100,i=n%10;return num.format(n)+' '+forms[(r>=11&&r<=19)?2:i===1?0:i>=2&&i<=4?1:2]}
@@ -314,7 +334,7 @@ function changeTab(tab){if(tab===state.tab)return;state.tab=tab;state.filters={}
  updateSort();document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tab===tab)));updateFilters();render()
 }
 function updateSort(){const el=byId('sort'),isUni=state.tab==='universities',price=all().some(x=>x.tuition!=null);el.querySelector('[value=deadline]').hidden=isUni;el.querySelector('[value=price]').hidden=isUni||!price;el.value=state.sort}
-function factsList(items){const list=items.filter(([,v])=>v);return list.length?'<dl>'+list.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>':''}
+function factsList(items){const list=items.filter(([,v])=>v);return list.length?'<dl>'+list.map(([k,v,s])=>'<dt><span>'+esc(k)+'</span>'+(s?trustBadge(s):'')+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>':''}
 function campusProfile(u,today=todayInChina()){
  const courses=catalogCourses(u),areas=subjectAreas(u);
  const highlights=(Array.isArray(u.highlights)?u.highlights:[]).map(str).filter(Boolean);
@@ -329,12 +349,13 @@ function campusProfile(u,today=todayInChina()){
  (safeUrl(u.officialUrl)?'<div class="detail-actions">'+officialLink(u.officialUrl,'Официальный сайт','button ghost')+'</div>':'')
 }
 function programProfile(p,today=todayInChina()){
- const u=campusOf(p),status=archiveStatus(p,today);
- return (u?'<div class="program-campus">'+icon('uni')+recordLink(u,esc(u.title))+'</div>':
-  '<div class="program-campus">'+icon('uni')+'<span>'+esc(p.uni||anonymousUniversity)+'</span></div>')+
- factsList([['Город',p.location],['Провинция',p.province!==p.location?p.province:''],['Тип программы',p.programType],['Направление',p.subject],['Длительность',p.duration],['Язык обучения',p.language],['Возраст поступления',ageText(p)],['Набор',p.intake],['Финансирование',p.scholarship],['Срок стипендии',p.scholarshipDuration],['Порядок выплаты',p.awardTiming],['На момент подачи',p.locationRule],['Предыдущие поездки',p.visitRule],['Набор только из следующих стран и территорий',p.allowedRegions?.join(', ')],['Приём закрыт для следующих стран и территорий',p.excludedRegions?.join(', ')],['Срок подачи',displayDate(p.deadline)],['Статус набора',archiveNotices[status]]])+
- (p.ageNote?'<p class="age-note">'+esc(p.ageNote)+'</p>':'')+
- (safeUrl(p.ageSource)?'<p>'+officialLink(p.ageSource,'Возрастные условия вуза')+'</p>':'')+
+ const u=campusOf(p),status=archiveStatus(p,today),t=k=>trustStatus(p,k);
+ return (u?'<div class="program-campus">'+icon('uni')+recordLink(u,esc(u.title))+trustBadge(t('university'))+'</div>':
+  '<div class="program-campus">'+icon('uni')+'<span>'+esc(p.uni||anonymousUniversity)+'</span>'+trustBadge(t('university'))+'</div>')+
+ verificationPanel(p)+
+ factsList([['Город',p.location,t('city')],['Провинция',p.province!==p.location?p.province:'',t('province')],['Тип программы',p.programType,t('programType')],['Направление',p.subject,t('subject')],['Длительность',p.duration,t('duration')],['Язык обучения',p.language,t('language')],['Возраст поступления',ageText(p),t('age')],['Набор',p.intake,t('intake')],['Финансирование',p.scholarship,t('scholarship')],['Срок стипендии',p.scholarshipDuration,t('scholarshipDuration')],['Порядок выплаты',p.awardTiming,t('awardTiming')],['На момент подачи',p.locationRule,t('locationRule')],['Предыдущие поездки',p.visitRule,t('visitRule')],['Набор только из следующих стран и территорий',p.allowedRegions?.join(', '),t('allowedRegions')],['Приём закрыт для следующих стран и территорий',p.excludedRegions?.join(', '),t('excludedRegions')],['Срок подачи',displayDate(p.deadline),t('deadline')],['Статус набора',archiveNotices[status]||'','derived']])+
+ (p.ageNote?'<p class="age-note">'+trustBadge(t('ageNote'))+' '+esc(p.ageNote)+'</p>':'')+
+ (safeUrl(p.ageSource)?'<p>'+trustBadge('reference')+' '+officialLink(p.ageSource,'Возрастные условия вуза')+'</p>':'')+
  MotivatorCompare.button(p)+MotivatorAdmissions.section(p)+costBreakdown(p)
 }
 let detailTrail=[],detailTrigger=null;
@@ -354,7 +375,7 @@ function detail(p,fromURL=false,back=false){
  const prev=detailTrail.at(-2);
  byId('detailBody').innerHTML=(prev?'<a class="profile-back" href="'+esc(routeOf(prev))+'" data-record-back>'+(isUniversity(prev)?'К профилю':'К программе')+'</a>':'')+
  '<div class="detail-label"><span class="card-icon">'+icon(isUni?'uni':'cap')+'</span><span class="section-kicker">'+(isUni?institutionType(p).toUpperCase():'ПРОГРАММА ОБУЧЕНИЯ')+'</span>'+sourceBadge(p)+(isUni?'':archiveBadge(archiveStatus(p,today)))+'</div><h2 id="detailTitle" tabindex="-1">'+esc(p.title)+'</h2>'+
- (p.original&&p.original!==p.title?'<p class="en-name" lang="en">'+esc(p.original)+'</p>':'')+
+ (p.original&&p.original!==p.title?'<p class="en-name" lang="en">'+esc(p.original)+(isUni?'':' '+trustBadge(trustStatus(p,'title')))+'</p>':'')+
  (isUni?campusProfile(p,today):programProfile(p,today));
  dlg.setAttribute('aria-labelledby','detailTitle');if(!wasOpen)dlg.showModal();
  dlg.scrollTop=0;byId('detailTitle')?.focus({preventScroll:true})
@@ -387,7 +408,7 @@ byId('detail').addEventListener('close',()=>{
 byId('close').addEventListener('click',()=>byId('detail').close());
 byId('detail').addEventListener('click',e=>{if(e.target!==byId('detail'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()});
 if(matchMedia('(max-width: 720px)').matches)byId('filters').open=false;
-const loadCatalog=(attempt=0)=>fetch('./catalog.json?v=scg20261230f',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(err=>{if(attempt<2)return new Promise(res=>setTimeout(res,700*(attempt+1))).then(()=>loadCatalog(attempt+1));throw err});loadCatalog().then(data=>{
+const loadCatalog=(attempt=0)=>fetch('./catalog.json?v=scg20261230g',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(err=>{if(attempt<2)return new Promise(res=>setTimeout(res,700*(attempt+1))).then(()=>loadCatalog(attempt+1));throw err});loadCatalog().then(data=>{
  state.data={...data,programs:(data.programs||[]).map((p,i)=>normalize({...data.profiles?.[p.profile],...p},i,'programs')).filter(p=>!archiveStatus(p)),universities:(data.universities||[]).map((p,i)=>normalize(p,i,'universities'))};
  indexUniversityPrograms();MotivatorCompare.init(state.data.programs,{ageText,displayDate,formatPrice});initMatcher();updateSort();updateFilters();render();syncRoute()
 }).catch(()=>{state.error=true;updateFilters();render()});

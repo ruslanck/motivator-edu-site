@@ -112,3 +112,21 @@
 
 /* Static catalogue directory on the search page */
 .directory{padding:35px 0 20px}.directory h2{margin:0 0 14px}.directory>.links{display:flex;flex-wrap:wrap;gap:8px 12px;margin:17px 0}.directory>.links a{background:#e9f5fc;border:1px solid #d3e7f4;border-radius:999px;padding:5px 12px;text-decoration:none}.directory .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;list-style:none;padding:0;margin:0}.directory .grid li{display:flex;flex-direction:column;gap:3px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow-wrap:anywhere}.directory .grid li a{font-weight:700}.directory .grid li span{font-size:.86rem;color:var(--muted)}
+
+/* Parameter-level verification labels */
+.trust{display:inline-flex;align-items:center;font-size:.66rem;line-height:1.25;font-weight:650;letter-spacing:0;border:1px solid transparent;border-radius:999px;padding:2px 7px;white-space:nowrap;vertical-align:middle}
+.trust--confirmed{background:#e7f6ee;color:#17613d;border-color:#c3e5d0}
+.trust--derived{background:#eaf3fc;color:#1b5d8f;border-color:#c9def3}
+.trust--reference{background:#f1f2f6;color:#4e5870;border-color:#d9dce8}
+.trust--missing{background:#f4f5f7;color:#616b77;border-color:#dfe3e8}
+.trust--check{background:#fff3da;color:#81510a;border-color:#f1d59f}
+.trust-panel{margin:16px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#f4faff}
+.trust-panel h3{margin:0 0 5px;font-size:1rem}
+.trust-panel p{margin:5px 0;font-size:.88rem;line-height:1.45;color:#425c71}
+.trust-panel .trust-summary{display:block}
+.trust-panel .trust-note{font-size:.83rem}
+dl dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.costs dl dt,.admit-box .admit-field dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.costs small .trust,.admit-note .trust,.admit-source .trust,.age-note .trust{margin-right:4px}
+.program-campus .trust{margin-left:5px}
+.admit-box h4{display:flex;align-items:center;gap:6px;flex-wrap:wrap}

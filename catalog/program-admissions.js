@@ -3,12 +3,17 @@
 (() => {
   'use strict';
   const fallback = {
-    documents: 'Нет подтверждённого списка документов.',
-    language: 'Нет подтверждённого языкового требования.',
-    education: 'Нет подтверждённого требования к образованию.',
-    age: 'Нет подтверждённого возрастного диапазона.',
-    deadline: 'Нет подтверждённого срока подачи.'
+    documents: 'Список документов в источнике не указан.',
+    language: 'Не указано в источнике.',
+    education: 'Не указано в источнике.',
+    age: 'Не указано в источнике.',
+    deadline: 'Не указано в источнике.'
   };
+  const trustLabels = {confirmed:'Подтверждено источником',derived:'Расчёт каталога',reference:'Справочно, каталог',missing:'Не указано в источнике',check:'Требует проверки'};
+  function badge(status) {
+    const key = Object.hasOwn(trustLabels, status) ? status : 'missing';
+    return '<span class="trust trust--' + key + '" title="' + esc(trustLabels[key]) + '">' + esc(key === 'confirmed' ? 'Подтверждено' : key === 'derived' ? 'Расчёт' : key === 'reference' ? 'Справочно' : key === 'check' ? 'Проверить' : 'Не указано') + '</span>';
+  }
   const jlu = {
     docs: ['Копия страницы паспорта с фотографией.', 'Нотариально заверенный аттестат, выписка с оценками.', 'Медицинская форма для иностранных абитуриентов.'],
     foot: 'Это основные документы. Полный список указан в приложении к объявлению вуза.',
@@ -92,24 +97,23 @@
       age: a.age || fallback.age, deadline: a.deadline || fallback.deadline
     };
   }
-  function field(label, value) {
-    return '<div class="admit-field"><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>';
+  function field(label, value, status) {
+    return '<div class="admit-field"><dt><span>' + esc(label) + '</span>' + badge(status) + '</dt><dd>' + esc(value) + '</dd></div>';
   }
   function section(p) {
-    const a = get(p);
-    const fields = [['Требования к языку', a.language], ['Образование', a.education],
-      ['Возраст', a.age], ['Срок подачи', a.deadline]];
-    const confirmed = fields.filter(([, value]) => value);
-    const missing = fields.filter(([, value]) => !value).map(([label]) => label.toLowerCase());
-    if (!a.docs.length) missing.unshift('список документов');
+    const a = get(p), trust = p.trust || {}, st = key => Object.hasOwn(trust, key) ? trust[key] : 'missing';
+    const languageStatus = clean(p.languageRequirement) ? st('languageRequirement') : (a.language ? 'reference' : 'missing');
+    const docsStatus = Array.isArray(p.admissionDocs) && p.admissionDocs.some(clean) ? st('admissionDocs') : (a.docs.length ? 'reference' : 'missing');
+    const fields = [['Требования к языку', a.language || fallback.language, languageStatus], ['Образование', a.education || fallback.education, st('educationNote')],
+      ['Возраст', a.age || fallback.age, st('age')], ['Срок подачи', a.deadline || fallback.deadline, st('deadline')]];
     const docs = a.docs.length
-      ? '<h4>Документы</h4><ul class="admit-docs">' + a.docs.map(d => '<li>' + esc(d) + '</li>').join('') + '</ul>'
-      : '';
-    const src = a.url ? '<p class="admit-source"><a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.label)+'</a></p>' : '';
+      ? '<h4><span>Документы</span>' + badge(docsStatus) + '</h4><ul class="admit-docs">' + a.docs.map(d => '<li>' + esc(d) + '</li>').join('') + '</ul>'
+      : '<h4><span>Документы</span>' + badge('missing') + '</h4><p class="admit-unconfirmed">' + esc(fallback.documents) + '</p>';
+    const noteStatus = clean(p.admissionNote) ? st('admissionNote') : (a.note ? 'reference' : 'missing');
+    const src = a.url ? '<p class="admit-source">' + badge('reference') + ' <a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.label)+'</a></p>' : '';
     return '<section class="admit-box" aria-label="Что нужно для поступления"><h3>Что нужно для поступления</h3>' +
-      docs + (confirmed.length ? '<dl class="admit-facts">'+confirmed.map(([label, value]) => field(label, value)).join('')+'</dl>' : '') +
-      (a.note ? '<p class="admit-note">' + esc(a.note) + '</p>' : '') +
-      (missing.length ? '<p class="admit-unconfirmed">Для этого набора пока нет подтверждённых данных: ' + esc(missing.join(', ')) + '.</p>' : '') +
+      docs + '<dl class="admit-facts">' + fields.map(([label, value, status]) => field(label, value, status)).join('') + '</dl>' +
+      (a.note ? '<p class="admit-note">' + badge(noteStatus) + ' ' + esc(a.note) + '</p>' : '') +
       src + '</section>';
   }
   globalThis.MotivatorAdmissions = Object.freeze({facts, section});

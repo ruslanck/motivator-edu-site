@@ -35,7 +35,7 @@ DST = os.path.join(SITE, "catalog")
 # Базовый адрес основного сайта (поменяйте при переезде на свой домен)
 BASE = "https://ruslanck.github.io/motivator-edu-site/"
 DEFAULT_SOURCE = "https://motivator-china-catalog.palemast129.chatgpt.site/"
-APP_JS_VERSION = "motivator-5"
+APP_JS_VERSION = "motivator-6"
 FILES = [
     "style.css", "program-admissions.css", "program-compare.css",
     "program-admissions.js", "program-compare.js", "app.js",

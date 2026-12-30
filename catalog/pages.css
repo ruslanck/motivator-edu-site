@@ -37,3 +37,19 @@ main>article>nav a,main>article>nav b{padding:5px 11px;border:1px solid var(--li
 main>article>nav b{background:var(--blue);color:#fff}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}main>aside{grid-column:1;grid-row:auto;position:static;margin-top:0}header,main,footer{width:calc(100% - 28px)}}
 @media(max-width:460px){article{padding:18px 15px}dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:0}dd{padding-top:2px}header a:first-child{width:100%}}
+
+/* Trust labels on static program pages */
+.trust{display:inline-flex;align-items:center;font-size:.68rem;line-height:1.25;font-weight:650;letter-spacing:0;border:1px solid transparent;border-radius:999px;padding:2px 7px;white-space:nowrap;vertical-align:middle}
+.trust--confirmed{background:#e7f6ee;color:#17613d;border-color:#c3e5d0}
+.trust--derived{background:#eaf3fc;color:#1b5d8f;border-color:#c9def3}
+.trust--reference{background:#f1f2f6;color:#4e5870;border-color:#d9dce8}
+.trust--missing{background:#f4f5f7;color:#616b77;border-color:#dfe3e8}
+.trust--check{background:#fff3da;color:#81510a;border-color:#f1d59f}
+.trust-panel{margin:17px 0;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#f4faff}
+.trust-panel h2{font-size:1.05rem;margin:0 0 5px}
+.trust-panel p{margin:5px 0;font-size:.9rem;color:#425c71}
+.trust-panel .trust-summary{display:block}
+.trust-panel .trust-note{font-size:.83rem}
+dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+h3 .trust,.age-note .trust,.comment .trust{margin-left:5px}
+.comment{margin:15px 0;padding:11px 13px;border-left:3px solid #cbd8e6;background:#f7fafc;font-size:.93rem}

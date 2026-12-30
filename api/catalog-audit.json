@@ -1,0 +1,192 @@
+{
+  "checkedAt": "2026-12-31",
+  "source": "Study in China Global",
+  "sourceUrl": "https://apply.studyinchinaglobal.com/",
+  "programsChecked": 8388,
+  "fieldsChecked": 177965,
+  "statusTotals": {
+    "confirmed": 173088,
+    "derived": 24,
+    "missing": 3037,
+    "reference": 1814,
+    "check": 2
+  },
+  "statusDescriptions": {
+    "confirmed": "Значение подтверждено актуальной карточкой Study in China Global.",
+    "derived": "Значение рассчитано или пояснено каталогом на основе данных источника.",
+    "reference": "Справочная информация каталога: комментарий, классификация или ссылка; не является подтверждением источника.",
+    "missing": "Источник не приводит значение; каталог не дополняет его предположениями.",
+    "check": "В источнике есть противоречие или значение требует проверки в вузе."
+  },
+  "byParameter": {
+    "title": {
+      "confirmed": 8388
+    },
+    "university": {
+      "confirmed": 8388
+    },
+    "city": {
+      "confirmed": 8388
+    },
+    "province": {
+      "confirmed": 8388
+    },
+    "degree": {
+      "confirmed": 8388
+    },
+    "subject": {
+      "confirmed": 8388
+    },
+    "language": {
+      "confirmed": 8388
+    },
+    "intake": {
+      "confirmed": 8388
+    },
+    "duration": {
+      "confirmed": 8388
+    },
+    "deadline": {
+      "confirmed": 8388
+    },
+    "age": {
+      "confirmed": 8387,
+      "check": 1
+    },
+    "scholarship": {
+      "confirmed": 8388
+    },
+    "tuitionCny": {
+      "confirmed": 8379,
+      "derived": 9
+    },
+    "admissionDocs": {
+      "confirmed": 8388
+    },
+    "languageRequirement": {
+      "confirmed": 7878,
+      "missing": 510
+    },
+    "educationNote": {
+      "confirmed": 5863,
+      "missing": 2525
+    },
+    "fees": {
+      "confirmed": 8384,
+      "derived": 2,
+      "missing": 2
+    },
+    "locationRule": {
+      "confirmed": 8388
+    },
+    "visitRule": {
+      "confirmed": 8388
+    },
+    "feeNote": {
+      "derived": 13
+    },
+    "scholarshipTuitionCny": {
+      "confirmed": 7069
+    },
+    "ageNote": {
+      "confirmed": 565,
+      "check": 1
+    },
+    "excludedRegions": {
+      "confirmed": 2751
+    },
+    "scholarshipDuration": {
+      "confirmed": 5858
+    },
+    "allowedRegions": {
+      "confirmed": 522
+    },
+    "programType": {
+      "reference": 914
+    },
+    "admissionNote": {
+      "reference": 900
+    }
+  },
+  "translations": {
+    "languageRequirementPrograms": 7878,
+    "languageRequirementTemplates": 288,
+    "educationRequirementPrograms": 5863,
+    "educationRequirementTemplates": 64,
+    "contradictoryNotesRemoved": 10,
+    "oldBadPhrasesRemaining": 0
+  },
+  "contradictions": {
+    "flaggedPrograms": [
+      {
+        "id": "69174",
+        "parameter": "age",
+        "note": null
+      }
+    ],
+    "sourceExpiredProgramsExcluded": [
+      "67348",
+      "67533",
+      "67534",
+      "67535",
+      "67536",
+      "68204",
+      "68489",
+      "68625",
+      "68626",
+      "68627",
+      "68628",
+      "68629",
+      "68630",
+      "68633",
+      "68634",
+      "68635",
+      "68636",
+      "68637",
+      "68638",
+      "68704",
+      "68714",
+      "68781",
+      "68894",
+      "68895",
+      "68896",
+      "68897",
+      "68898",
+      "68899",
+      "68900",
+      "68901",
+      "68902",
+      "68903",
+      "68904",
+      "68905",
+      "68906",
+      "68907",
+      "69126",
+      "69127",
+      "69543",
+      "69827",
+      "70673",
+      "70674",
+      "70679",
+      "70682",
+      "70686",
+      "70694",
+      "71598",
+      "71641",
+      "72295",
+      "72298",
+      "72299",
+      "72300",
+      "72301",
+      "72302",
+      "72306",
+      "72796",
+      "73213",
+      "73564",
+      "73566",
+      "73591"
+    ]
+  },
+  "archivedProgramsRemoved": 7983,
+  "note": "Статус относится к параметру, а не к программе целиком. Отсутствие значения в источнике не означает его отсутствие в вузе; перед подачей проверяйте условия в выбранном учебном заведении."
+}
