@@ -73,10 +73,22 @@
     "team": "https://ruslanck.github.io/motivator-edu-site/team.html",
     "englishTest": "https://ruslanck.github.io/motivator-edu-site/english-test.html",
     "privacy": "https://ruslanck.github.io/motivator-edu-site/privacy.html",
-    "consent": "https://ruslanck.github.io/motivator-edu-site/consent.html"
+    "consent": "https://ruslanck.github.io/motivator-edu-site/consent.html",
+    "catalog": "https://ruslanck.github.io/motivator-edu-site/catalog/"
   },
   "llmsTxt": "https://ruslanck.github.io/motivator-edu-site/llms.txt",
   "llmsFullTxt": "https://ruslanck.github.io/motivator-edu-site/llms-full.txt",
   "sitemap": "https://ruslanck.github.io/motivator-edu-site/sitemap.xml",
-  "lastUpdated": "2026-12-30"
+  "lastUpdated": "2026-12-30",
+  "catalog": {
+    "url": "https://ruslanck.github.io/motivator-edu-site/catalog/",
+    "data": "https://ruslanck.github.io/motivator-edu-site/catalog/catalog.json",
+    "name": "Учёба в Китае — каталог программ обучения",
+    "description": "Интерактивный каталог программ обучения в Китае: поиск, фильтры, сравнение программ, подбор по параметрам.",
+    "asOf": "2026-12-20",
+    "programs": 15014,
+    "universities": 1409,
+    "profiles": 2048,
+    "note": "Условия, сроки и стоимость могут меняться; часть цен указана с учётом стипендии. Перед подачей проверяйте требования в выбранном вузе."
+  }
 }

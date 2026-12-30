@@ -1,0 +1,81 @@
+/* Program comparison: all controls work inside the native catalog dialogs, too. */
+#programCompareBar:empty{display:none}
+#programCompareBar:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.15rem;padding:.85rem 1rem;border:1px solid #c1e0f0;border-radius:14px;background:#edf8ff;color:#173c54}
+.pc-bar-copy{display:flex;gap:.7rem;align-items:center;min-width:0}
+.pc-emblem{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border-radius:11px;background:#d7efff;color:#085e99}
+.pc-emblem svg{width:1.35rem;height:1.35rem}
+.pc-bar-copy h3{margin:0;font-size:1.02rem;line-height:1.28}
+.pc-bar-copy p{margin:.14rem 0 0;color:#3d5d71;font-size:.925rem;line-height:1.4}
+.pc-action-group{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .65rem;min-width:0}
+.card>.pc-action-group{margin-top:.55rem}
+.match-card .pc-action-group{margin:.34rem 0 .45rem}
+#detailBody>.pc-action-group{margin:.6rem 0}
+.pc-action-group .pc-toggle,.pc-action-group .pc-quick,.pc-open,button.pc-open,.pc-remove,.pc-close{display:inline-flex;align-items:center;justify-content:center;gap:.38rem;min-height:44px;padding:.43rem .65rem;border:1px solid #b8d8e9;border-radius:9px;background:#fff;color:#075b91;font:inherit;font-size:.9rem;font-weight:650;line-height:1.3;text-decoration:none;text-align:center;cursor:pointer}
+.pc-action-group .pc-toggle svg{width:1.05rem;height:1.05rem}
+.pc-action-group .pc-toggle:hover,.pc-action-group .pc-quick:hover,.pc-remove:hover,.pc-close:hover{border-color:#6faacb;background:#eef8ff}
+.pc-action-group .pc-toggle[aria-pressed=true]{background:#e2f4ff;color:#084b75;border-color:#85bbd9}
+.pc-action-group .pc-toggle[aria-disabled=true]{color:#496373;border-color:#cfdee8;background:#f6fafc}
+.pc-action-group .pc-quick{padding:.35rem .15rem;border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:.18em}
+.pc-action-group .pc-quick[hidden]{display:none}
+.pc-open,button.pc-open{color:#fff;background:#0768a8;border-color:#0768a8;white-space:nowrap;flex:none;padding-inline:.9rem}
+.pc-open:hover:not(:disabled){background:#055588}
+.pc-open:disabled{background:#e4edf3;color:#4f6473;border-color:#cddde8;cursor:default}
+.pc-feedback{flex-basis:100%;color:#735211;font-size:.89rem;line-height:1.4}
+#programCompareDialog{width:min(980px,calc(100% - 1.5rem));padding:clamp(.875rem,2.4vw,1.55rem);max-height:calc(100dvh - 1.5rem);overscroll-behavior:contain}
+.pc-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+#programCompareDialog .pc-dialog-head h2{margin:0;letter-spacing:-.025em;overflow-wrap:anywhere}
+.pc-dialog-head h2:focus{outline:none}
+.pc-dialog-head p{margin:.2rem 0 0}
+.pc-close{flex:none;color:#214c66}
+#programCompareDialog .pc-disclaimer{margin:1rem 0 .85rem;padding:.6rem .8rem;border-radius:9px;background:#edf7fd;font-size:.94rem;color:#35566c}
+.pc-table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;border:1px solid #d5e6f0;border-radius:12px;overflow:hidden;font-size:1rem;line-height:1.42}
+.pc-table th,.pc-table td{padding:.7rem .75rem;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.pc-table td,.pc-table thead th:not(:first-child){border-left:1px solid #e0ecf3}
+.pc-table tbody tr:not(.pc-group-row)+tr>*{border-top:1px solid #e2edf4}
+.pc-table thead th{background:#f5fbff;color:#123d56}
+.pc-criteria{width:22%;font-size:.92rem;color:#385970}
+.pc-col-title{display:flex;align-items:flex-start;gap:.4rem;font-size:.98rem}
+.pc-index{display:inline-grid;flex:none;place-items:center;width:1.45rem;height:1.45rem;margin-top:.03rem;border-radius:7px;background:#dceffc;color:#075586;font:700 .83rem/1 system-ui,sans-serif}
+.pc-table thead th:nth-child(3) .pc-index,.pc-table td:nth-child(3) .pc-index{background:#d9f3ec;color:#115e50}
+.pc-table thead th:nth-child(4) .pc-index,.pc-table td:nth-child(4) .pc-index{background:#eae5fb;color:#554487}
+.pc-remove{min-height:44px;padding:.3rem .5rem;margin:.24rem 0 0;border:0;background:transparent;text-decoration:underline;text-underline-offset:.18em;font-weight:550}
+.pc-table tbody th[scope=row]{font-weight:620;color:#31546b;font-size:.93rem}
+.pc-table .pc-group-row th{background:#dcf0fd;border-top:1px solid #c3deed;border-bottom:1px solid #c3deed;color:#0b4d79;font-weight:750;padding:.48rem .75rem}
+.pc-value{display:block}
+.pc-value>.pc-index{display:none}
+.pc-list{margin:0;padding:0;list-style-type:none}
+.pc-list li+li{margin-top:.4rem}
+.pc-unknown{color:#617384}
+.pc-empty{border:1px solid #c9e2f2;border-radius:12px;background:#f2faff;margin-top:1rem;padding:1rem}
+.pc-empty h3{margin:0;font-size:1.1rem}
+.pc-empty .button{margin-top:.6rem}
+@media(max-width:670px){
+ #programCompareBar:not(:empty){align-items:flex-start;gap:.5rem;padding:.75rem;border-radius:12px}
+ .pc-emblem{display:none}
+ .pc-bar-copy p{font-size:.875rem}
+ #programCompareDialog{width:calc(100% - .8rem);max-height:calc(100dvh - .8rem);border-radius:14px}
+ .pc-dialog-head h2{font-size:1.3rem}
+ .pc-table,.pc-table thead,.pc-table tbody,.pc-table tr,.pc-table th,.pc-table td{display:block;width:100%;min-width:0}
+ .pc-table{border:0;overflow:visible}
+ .pc-table .pc-criteria{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden}
+ .pc-table thead{margin-bottom:.8rem;border:1px solid #c9e0ed;border-radius:11px;overflow:hidden}
+ .pc-table thead th:not(:first-child){display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .6rem;border-left:0}
+ .pc-table thead th:nth-child(n+3){border-top:1px solid #dbe8f0}
+ .pc-col-title{font-size:.95rem;align-items:center}
+ .pc-remove{margin:0;flex:none}
+ .pc-table tbody{margin:.7rem 0;border:1px solid #d4e5ef;border-radius:10px;overflow:hidden}
+ .pc-table .pc-group-row th{border-top:0}
+ .pc-table tbody tr:not(.pc-group-row){padding:.55rem .65rem}
+ .pc-table tbody tr:not(.pc-group-row)+tr{border-top:1px solid #dbe8f0}
+ .pc-table tbody tr:not(.pc-group-row)+tr>*,.pc-table td{border:0}
+ .pc-table tbody th[scope=row]{padding:0 0 .2rem;color:#254c65}
+ .pc-table td{padding:.22rem 0}
+ .pc-value{display:flex;align-items:flex-start;gap:.55rem;min-width:0}
+ .pc-value>.pc-index{display:inline-grid}
+ .pc-value>span:last-child{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:370px){
+ #programCompareBar:not(:empty){flex-wrap:wrap}
+ .pc-open,button.pc-open{min-height:42px}
+ .pc-col-title{font-size:.9rem}
+}

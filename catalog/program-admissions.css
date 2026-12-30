@@ -1,0 +1,14 @@
+.admit-box{margin:1rem 0;padding:1rem;border:1px solid var(--line,#c9ddea);border-radius:14px;background:#f4faff}
+.admit-box h3{margin:0 0 .85rem;color:var(--ink,#12344a);font-size:1.13rem;line-height:1.3}
+.admit-box h4{margin:0 0 .35rem;font-size:1rem}
+.admit-box .admit-docs{margin:.25rem 0 .55rem;padding-left:1.15rem;line-height:1.45}
+.admit-docs li+li{margin-top:.25rem}
+.admit-box .admit-facts{display:block;margin:.75rem 0 0}
+.admit-box .admit-field{display:grid;grid-template-columns:minmax(8rem,2fr) minmax(0,3fr);gap:.65rem;align-items:start;padding:.55rem 0;border-top:1px solid var(--line,#c9ddea)}
+.admit-box .admit-field dt,.admit-box .admit-field dd{margin:0;line-height:1.4;overflow-wrap:anywhere}
+.admit-box .admit-unconfirmed,.admit-box .admit-note,.admit-box .admit-source{color:#425c71;font-weight:400}
+.admit-box .admit-note,.admit-box .admit-source{font-size:.875rem;line-height:1.45}
+.admit-box .admit-source{margin:.6rem 0 0}
+.admit-box .admit-source a{color:#07558a;text-decoration:underline;text-underline-offset:.12em}
+@media(max-width:540px){.admit-box{padding:.85rem}.admit-box .admit-field{grid-template-columns:minmax(0,1fr);gap:.13rem}.admit-box .admit-field dt{font-size:.875rem}}
+

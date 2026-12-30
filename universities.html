@@ -27,11 +27,11 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=20261230c">
-  <link rel="stylesheet" href="css/style.css?v=20261230c">
+  <link rel="stylesheet" href="css/fonts.css?v=20261230d">
+  <link rel="stylesheet" href="css/style.css?v=20261230d">
   <script>document.documentElement.classList.remove('no-js');</script>
-  <script src="js/config.js?v=20261230c" defer></script>
-  <script src="js/main.js?v=20261230c" defer></script>
+  <script src="js/config.js?v=20261230d" defer></script>
+  <script src="js/main.js?v=20261230d" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -409,10 +409,11 @@
       </a>
       <nav class="nav" id="nav" aria-label="Основная навигация">
         <ul class="nav__list">
+          <li><a class="nav__link nav__link--catalog" href="catalog/index.html">Каталог</a></li>
           <li><a class="nav__link" href="universities.html" aria-current="page">Университеты</a></li>
           <li><a class="nav__link" href="services.html">Услуги</a></li>
           <li><a class="nav__link" href="team.html">Команда</a></li>
-          <li><a class="nav__link" href="index.html#steps">Как поступить</a></li>
+          <li class="nav__item--mobile"><a class="nav__link" href="index.html#steps">Как поступить</a></li>
           <li><a class="nav__link" href="index.html#reviews">Отзывы</a></li>
           <li><a class="nav__link" href="index.html#contacts">Контакты</a></li>
           <li><a class="nav__link nav__link--test" href="english-test.html"><svg class="icon"><use href="#i-sparkle"/></svg>English Test</a></li>
@@ -575,6 +576,13 @@
           <svg class="icon"><use href="#i-shield"/></svg>
           <span><strong>Важно об условиях приёма.</strong> Стоимость обучения, стипендии, языковые требования и дедлайны меняются от набора к набору. Мы проверяем их на официальном сайте университета перед подачей документов. Описания приведены по публикациям Motivator Global Education и актуальны на 30.12.2026; они не являются гарантией поступления или стипендии.</span>
         </div>
+
+        <div class="services-cta reveal">
+          <p><strong>Хотите выбрать конкретную программу?</strong> В каталоге обучения в Китае — 15 000+ программ и 1 400+ вузов и школ: поиск по специальности и городу, фильтры по языку, сроку подачи и стоимости в юанях.</p>
+          <div class="services-cta__actions">
+            <a class="btn btn--primary" href="catalog/index.html">Открыть каталог программ <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -641,6 +649,7 @@
         <div>
           <h3>Разделы</h3>
           <ul class="footer__list">
+            <li><a href="catalog/index.html">Каталог программ</a></li>
             <li><a href="universities.html">Университеты</a></li>
             <li><a href="services.html">Услуги</a></li>
             <li><a href="team.html">Команда</a></li>
