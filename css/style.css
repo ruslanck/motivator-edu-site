@@ -526,9 +526,10 @@ figure {
 
 .topbar__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 4px 18px;
   min-height: 38px;
   padding-top: 6px;
   padding-bottom: 6px;
@@ -582,7 +583,7 @@ figure {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   height: var(--header-h);
 }
 
@@ -599,12 +600,13 @@ figure {
 
 .nav {
   margin-left: auto;
+  min-width: 0;
 }
 
 .nav__list {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.7vw, 26px);
+  gap: clamp(12px, 1.45vw, 24px);
 }
 
 .nav__link {
@@ -659,7 +661,7 @@ figure {
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex: none;
 }
 
@@ -3955,7 +3957,9 @@ textarea.field__input {
 }
 
 /* ---------- Адаптивность ---------- */
-@media (max-width: 1220px) {
+/* До 1340 px шапка переходит на бургер-меню: на 1221–1339 px логотип, 7 пунктов меню
+   и кнопка «Бесплатная консультация» не помещались в одну строку. */
+@media (max-width: 1340px) {
   .burger {
     display: inline-flex;
   }

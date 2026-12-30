@@ -90,7 +90,7 @@
 
     $$("a", nav).forEach(function (link) {
       link.addEventListener("click", function () {
-        if (window.innerWidth <= 1220) setOpen(false);
+        if (window.innerWidth <= 1340) setOpen(false);
       });
     });
 
@@ -102,7 +102,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1220 && nav.classList.contains("is-open")) setOpen(false);
+      if (window.innerWidth > 1340 && nav.classList.contains("is-open")) setOpen(false);
     });
   }
 
