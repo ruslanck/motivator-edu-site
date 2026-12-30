@@ -370,7 +370,7 @@ byId('close').addEventListener('click',()=>byId('detail').close());
 byId('detail').addEventListener('click',e=>{if(e.target!==byId('detail'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()});
 if(matchMedia('(max-width: 720px)').matches)byId('filters').open=false;
 const loadCatalog=(attempt=0)=>fetch('./catalog.json?v=scg20261220d',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(err=>{if(attempt<2)return new Promise(res=>setTimeout(res,700*(attempt+1))).then(()=>loadCatalog(attempt+1));throw err});loadCatalog().then(data=>{
- state.data={...data,programs:(data.programs||[]).map((p,i)=>normalize({...data.profiles?.[p.profile],...p},i,'programs')),universities:(data.universities||[]).map((p,i)=>normalize(p,i,'universities'))};
+ state.data={...data,programs:(data.programs||[]).map((p,i)=>normalize({...data.profiles?.[p.profile],...p},i,'programs')).filter(p=>!archiveStatus(p)),universities:(data.universities||[]).map((p,i)=>normalize(p,i,'universities'))};
  indexUniversityPrograms();MotivatorCompare.init(state.data.programs,{ageText,displayDate,formatPrice});initMatcher();updateSort();updateFilters();render();syncRoute()
 }).catch(()=>{state.error=true;updateFilters();render()});
 
