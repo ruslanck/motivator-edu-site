@@ -104,9 +104,15 @@ function indexUniversityPrograms(){
 }
 function all(){return state.data?.[state.tab]||[]}
 function facetKeys(){const keys=state.tab==='programs'?['city','province','programType','subject','language','intake','scholarship','period']:['city','province'];return keys.filter(k=>all().some(p=>p[k]))}
+const cisCountries=['Азербайджан','Армения','Беларусь','Казахстан','Кыргызстан','Молдова','Россия','Таджикистан','Туркменистан','Узбекистан'];
+const countryNames=new Map();
+function acceptsCountry(p,country){
+ return (!p.allowedRegions?.length||p.allowedRegions.includes(country))&&!p.excludedRegions?.includes(country);
+}
 function updateFilters(){
  const facets=byId('facets');let fieldHTML=facetKeys().map(k=>{const values=[...new Set(all().map(p=>p[k]).filter(Boolean))].sort(collator.compare);return '<label class="field">'+names[k]+'<select data-facet="'+k+'"><option value="">Все</option>'+values.map(v=>'<option value="'+esc(v)+'"'+(state.filters[k]===v?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'}).join('');
  if(state.tab==='programs'){
+  fieldHTML+='<div><label class="match-toggle"><input type="checkbox" data-facet="cis" value="Только граждане СНГ"'+(state.filters.cis?' checked':'')+'> Только граждане СНГ</label><small class="secondary">Приём доступен хотя бы для одной страны СНГ. Свою страну можно указать в подборе.</small></div>';
   const today=todayInChina();
   if(all().some(p=>archiveStatus(p,today))){
    fieldHTML+='<label class="field">Статус набора<select data-facet="archive"><option value="">Все</option>'+
@@ -217,6 +223,7 @@ function filtered(today=todayInChina()){
  const match=queryMatcher(state.query), scores=new Map(), filters=Object.entries(state.filters).filter(([,v])=>v);
  const items=all().filter(p=>{if(match){const score=match(p);if(score<0)return false;scores.set(p,score)}return filters.every(([k,v])=>k==='archive'?
   Boolean(archiveStatus(p,today))===(v==='archive'):k==='limit'?(p.tuition!==null&&p.tuition<=Number(v)):
+  k==='cis'?cisCountries.some(country=>acceptsCountry(p,country)):
   k==='age'?ageStatus(p,Number(v))!=='no':p[k]===v)});
  if(match&&state.sort==='default')items.sort((a,b)=>scores.get(a)-scores.get(b));
  if(state.sort==='name')items.sort((a,b)=>collator.compare(a.title,b.title));
@@ -344,7 +351,7 @@ function detail(p,fromURL=false,back=false){
 function syncRoute(){const p=recordFromHash(location.hash);if(p)detail(p,true);else if(byId('detail').open)byId('detail').close()}
 byId('query').addEventListener('input',e=>{state.query=e.target.value.trim();state.visible=18;render()});
 byId('searchform').addEventListener('submit',e=>{e.preventDefault();byId('results').scrollIntoView({block:'start'});byId('query').blur()});
-byId('facets').addEventListener('input',e=>{const k=e.target.dataset.facet;if(!k)return;state.filters[k]=e.target.validity.valid?e.target.value:'';state.visible=18;render()});
+byId('facets').addEventListener('input',e=>{const k=e.target.dataset.facet;if(!k)return;state.filters[k]=e.target.validity.valid&&(e.target.type!=='checkbox'||e.target.checked)?e.target.value:'';state.visible=18;render()});
 byId('clear').addEventListener('click',()=>{state.filters={};state.visible=18;updateFilters();render()});
 byId('sort').addEventListener('change',e=>{state.sort=e.target.value;state.visible=18;render()});
 byId('more').addEventListener('click',()=>{const old=state.visible;state.visible+=18;render();byId('cards').querySelectorAll('article')[old]?.querySelector('a,button')?.focus({preventScroll:true})});
@@ -369,7 +376,7 @@ byId('detail').addEventListener('close',()=>{
 byId('close').addEventListener('click',()=>byId('detail').close());
 byId('detail').addEventListener('click',e=>{if(e.target!==byId('detail'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()});
 if(matchMedia('(max-width: 720px)').matches)byId('filters').open=false;
-const loadCatalog=(attempt=0)=>fetch('./catalog.json?v=scg20261220d',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(err=>{if(attempt<2)return new Promise(res=>setTimeout(res,700*(attempt+1))).then(()=>loadCatalog(attempt+1));throw err});loadCatalog().then(data=>{
+const loadCatalog=(attempt=0)=>fetch('./catalog.json?v=scg20261230e',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(err=>{if(attempt<2)return new Promise(res=>setTimeout(res,700*(attempt+1))).then(()=>loadCatalog(attempt+1));throw err});loadCatalog().then(data=>{
  state.data={...data,programs:(data.programs||[]).map((p,i)=>normalize({...data.profiles?.[p.profile],...p},i,'programs')).filter(p=>!archiveStatus(p)),universities:(data.universities||[]).map((p,i)=>normalize(p,i,'universities'))};
  indexUniversityPrograms();MotivatorCompare.init(state.data.programs,{ageText,displayDate,formatPrice});initMatcher();updateSort();updateFilters();render();syncRoute()
 }).catch(()=>{state.error=true;updateFilters();render()});
@@ -380,6 +387,8 @@ function choosePrograms(programs,f,today=todayInChina()){
   if(archiveStatus(p,today))continue;
   if((f.type&&p.programType!==f.type)||(f.language&&p.language!==f.language)||(f.city&&p.city!==f.city))continue;
   const age=ageStatus(p,f.age), notes=[];
+  if(f.country&&!acceptsCountry(p,f.country))continue;
+  if(f.unknownCountry&&(p.allowedRegions?.length||p.excludedRegions?.length))notes.push('уточните страну гражданства по списку ограничений');
   if(age==='no')continue;
   const schoolTrack=/^(?:Начальная|Средняя|Старшая) школа$/.test(p.programType);
   if(schoolTrack&&!f.type&&f.education>=1)continue;
@@ -422,6 +431,15 @@ function matchGroupHtml(group){
 }
 function initMatcher(){
  const programs=state.data.programs;
+ const countries=new Set([...cisCountries,...programs.flatMap(p=>[...p.allowedRegions||[],...p.excludedRegions||[]])]);
+ for(const name of countries)countryNames.set(clean(name),name);
+ for(const [name,aliases] of Object.entries({
+  Россия:['РФ','Российская Федерация','Russia'],Беларусь:['Белоруссия','РБ','Belarus'],
+  Казахстан:['РК','Kazakhstan'],Кыргызстан:['Киргизия','Кыргызская Республика','Kyrgyzstan'],
+  Узбекистан:['Uzbekistan'],Армения:['Armenia'],Азербайджан:['Azerbaijan'],Таджикистан:['Tajikistan'],
+  Туркменистан:['Туркмения','Turkmenistan'],Молдова:['Молдавия','Moldova'],Украина:['Ukraine']
+ }))for(const alias of aliases)countryNames.set(clean(alias),name);
+ byId('countryOptions').replaceChildren(...Array.from(countries).sort(collator.compare).map(name=>new Option(name,name)));
  for(const [id,k] of [['matchType','programType'],['matchLanguage','language'],['matchCity','city']]){
   byId(id).innerHTML='<option value="">Не важно</option>'+[...new Set(programs.map(p=>p[k]).filter(Boolean))].sort(collator.compare).map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
  }
@@ -456,7 +474,10 @@ byId('matchForm').addEventListener('submit',e=>{
  e.preventDefault();
  const f={age:byId('matchAge').valueAsNumber,education:byId('matchEducation').value===''?null:Number(byId('matchEducation').value),type:byId('matchType').value,language:byId('matchLanguage').value,city:byId('matchCity').value,budget:byId('matchUnlimited').checked?null:byId('matchBudget').valueAsNumber,period:byId('matchPeriod').value};
  if(!Number.isInteger(f.age)||(f.budget!==null&&!Number.isFinite(f.budget)))return;
- const {matched,review}=choosePrograms(state.data.programs,f);
+  const country=clean(byId('matchCountry').value).replace(/^республика /,'');
+  f.country=countryNames.get(clean(byId('matchCountry').value))||countryNames.get(country);
+  f.unknownCountry=country&&!f.country;
+  const {matched,review}=choosePrograms(state.data.programs,f);
  const groups=matchGroups(matched), more=matchGroups(review);
  const totals=(n,u)=>groupText(n,['программа','программы','программ'])+' · '+groupText(u,['учебное заведение','учебных заведения','учебных заведений']);
  byId('matchResultTitle').textContent=matched.length?totals(matched.length,groups.length):'Нет точных совпадений';

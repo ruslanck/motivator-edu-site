@@ -85,17 +85,17 @@
     "data": "https://ruslanck.github.io/motivator-edu-site/catalog/catalog.json",
     "name": "Учёба в Китае — каталог программ обучения",
     "description": "Интерактивный каталог программ обучения в Китае: поиск, фильтры, сравнение программ, подбор по параметрам. Показаны только актуальные наборы.",
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-30",
     "archiveFilteredAt": "2026-12-30",
-    "activePrograms": 7097,
-    "archivedProgramsRemoved": 7917,
+    "activePrograms": 8448,
+    "archivedProgramsRemoved": 7923,
     "archivedBreakdown": {
-      "closedAdmission": 7805,
+      "closedAdmission": 7811,
       "deadlinePassed": 112
     },
-    "universities": 1409,
-    "universitiesWithActivePrograms": 167,
-    "profiles": 2048,
+    "universities": 1413,
+    "universitiesWithActivePrograms": 197,
+    "profiles": 2207,
     "note": "Архивные программы (закрытый приём и прошедшие сроки подачи) скрыты из каталога. Условия, сроки и стоимость могут меняться; часть цен указана с учётом стипендии. Перед подачей проверяйте требования в выбранном вузе."
   }
 }

@@ -35,7 +35,7 @@ DST = os.path.join(SITE, "catalog")
 # Базовый адрес основного сайта (поменяйте при переезде на свой домен)
 BASE = "https://ruslanck.github.io/motivator-edu-site/"
 DEFAULT_SOURCE = "https://motivator-china-catalog.palemast129.chatgpt.site/"
-APP_JS_VERSION = "motivator-3"
+APP_JS_VERSION = "motivator-4"
 FILES = [
     "style.css", "program-admissions.css", "program-compare.css",
     "program-admissions.js", "program-compare.js", "app.js",
@@ -225,6 +225,33 @@ def main():
 
     print("Источник:", source)
     print("Дата фильтра архива (Китай):", today)
+
+    # Локальная версия содержит собственные фильтры и импорт Study in China Global.
+    # Не заменяем её старым снимком или интерфейсом из исходного приложения.
+    current = os.path.join(DST, "catalog.json")
+    if os.path.exists(current):
+        with open(current, encoding="utf-8") as f:
+            local = json.load(f)
+        obj = json.loads(fetch(source + "catalog.json"))
+        if not obj.get("programs") or not obj.get("universities") or not obj.get("profiles"):
+            ap.error("Неполная выгрузка каталога")
+        if obj.get("asOf", "") <= local["asOf"]:
+            print("Локальная версия не старее источника. Применяется только фильтр архива.")
+            obj = local
+        else:
+            incoming = {p["scgId"] for p in obj["programs"]}
+            missing = [p for p in local["programs"] if not archive_status(p, today) and p["scgId"] not in incoming]
+            if missing:
+                ap.error(f"В источнике отсутствуют {len(missing)} активных программ. Проверьте выгрузку перед заменой.")
+        if not args.keep_archived:
+            previous = obj.get("archivedProgramsRemoved", 0)
+            obj, removed = filter_catalog(obj, today)
+            obj["archivedProgramsRemoved"] = previous + sum(removed.values())
+        with open(current + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(current + ".tmp", current)
+        print("Программ:", len(obj["programs"]), "Обновите счётчики и метаданные сайта.")
+        return
 
     # 1. Файлы
     for fn in FILES:
