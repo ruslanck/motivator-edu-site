@@ -9,7 +9,7 @@
   "ogrnip": "324030000045279",
   "founder": "Бальжинимаева Алима Владимировна",
   "description": "Образовательный консультант из Улан-Удэ: помогает абитуриентам из России поступить в университеты Китая, Южной Кореи и Венгрии — от выбора программы и подготовки документов до визы, переезда и заселения.",
-  "website": "https://motivator-edu.ru/",
+  "website": "https://ruslanck.github.io/motivator-edu-site/",
   "phone": "+7 (3012) 705-105",
   "phoneE164": "+73012705105",
   "email": "motivator-edu@yandex.ru",
@@ -67,16 +67,16 @@
   ],
   "importantDisclaimer": "Условия приёма, стоимость обучения, стипендии, визовые требования и дедлайны меняются от набора к набору. Компания не публикует полную таблицу цен на сайте и не гарантирует поступление, визу или грант. Перед подачей документов проверяйте условия на официальном сайте выбранного университета.",
   "pages": {
-    "home": "https://motivator-edu.ru/",
-    "universities": "https://motivator-edu.ru/universities.html",
-    "services": "https://motivator-edu.ru/services.html",
-    "team": "https://motivator-edu.ru/team.html",
-    "englishTest": "https://motivator-edu.ru/english-test.html",
-    "privacy": "https://motivator-edu.ru/privacy.html",
-    "consent": "https://motivator-edu.ru/consent.html"
+    "home": "https://ruslanck.github.io/motivator-edu-site/",
+    "universities": "https://ruslanck.github.io/motivator-edu-site/universities.html",
+    "services": "https://ruslanck.github.io/motivator-edu-site/services.html",
+    "team": "https://ruslanck.github.io/motivator-edu-site/team.html",
+    "englishTest": "https://ruslanck.github.io/motivator-edu-site/english-test.html",
+    "privacy": "https://ruslanck.github.io/motivator-edu-site/privacy.html",
+    "consent": "https://ruslanck.github.io/motivator-edu-site/consent.html"
   },
-  "llmsTxt": "https://motivator-edu.ru/llms.txt",
-  "llmsFullTxt": "https://motivator-edu.ru/llms-full.txt",
-  "sitemap": "https://motivator-edu.ru/sitemap.xml",
+  "llmsTxt": "https://ruslanck.github.io/motivator-edu-site/llms.txt",
+  "llmsFullTxt": "https://ruslanck.github.io/motivator-edu-site/llms-full.txt",
+  "sitemap": "https://ruslanck.github.io/motivator-edu-site/sitemap.xml",
   "lastUpdated": "2026-12-30"
 }

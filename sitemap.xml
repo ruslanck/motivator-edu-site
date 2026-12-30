@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://motivator-edu.ru/</loc>
+    <loc>https://ruslanck.github.io/motivator-edu-site/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://motivator-edu.ru/assets/img/hero-students.jpg</image:loc><image:title>Студенты Motivator Global Education</image:title></image:image>
+    <image:image><image:loc>https://ruslanck.github.io/motivator-edu-site/assets/img/hero-students.jpg</image:loc><image:title>Студенты Motivator Global Education</image:title></image:image>
   </url>
   <url>
-    <loc>https://motivator-edu.ru/universities.html</loc>
+    <loc>https://ruslanck.github.io/motivator-edu-site/universities.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <image:image><image:loc>https://motivator-edu.ru/assets/img/universities/beijing-forestry.png</image:loc><image:title>Пекинский университет лесного хозяйства</image:title></image:image>
+    <image:image><image:loc>https://ruslanck.github.io/motivator-edu-site/assets/img/universities/beijing-forestry.webp</image:loc><image:title>Пекинский университет лесного хозяйства</image:title></image:image>
   </url>
   <url>
-    <loc>https://motivator-edu.ru/services.html</loc>
+    <loc>https://ruslanck.github.io/motivator-edu-site/services.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://motivator-edu.ru/team.html</loc>
+    <loc>https://ruslanck.github.io/motivator-edu-site/team.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://motivator-edu.ru/english-test.html</loc>
+    <loc>https://ruslanck.github.io/motivator-edu-site/english-test.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://motivator-edu.ru/privacy.html</loc>
+    <loc>https://ruslanck.github.io/motivator-edu-site/privacy.html</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://motivator-edu.ru/consent.html</loc>
+    <loc>https://ruslanck.github.io/motivator-edu-site/consent.html</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>

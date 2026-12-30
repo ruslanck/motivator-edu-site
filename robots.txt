@@ -51,4 +51,4 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-Sitemap: https://motivator-edu.ru/sitemap.xml
+Sitemap: https://ruslanck.github.io/motivator-edu-site/sitemap.xml

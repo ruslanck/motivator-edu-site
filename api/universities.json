@@ -1,5 +1,5 @@
 {
-  "source": "https://motivator-edu.ru/universities.html",
+  "source": "https://ruslanck.github.io/motivator-edu-site/universities.html",
   "country": "Китай",
   "languageOfInstruction": "Английский (по данным компании)",
   "lastUpdated": "2026-12-30",
@@ -23,8 +23,8 @@
       ],
       "language": "Английский",
       "description": "Классическое китайское образование по доступной цене. Программы на английском языке: бакалавриат, магистратура и PhD. Обучение в кампусе в центре Пекина и стипендии для иностранных студентов.",
-      "url": "https://motivator-edu.ru/universities.html#uni-bfu",
-      "logo": "https://motivator-edu.ru/assets/img/universities/beijing-forestry.png",
+      "url": "https://ruslanck.github.io/motivator-edu-site/universities.html#uni-bfu",
+      "logo": "https://ruslanck.github.io/motivator-edu-site/assets/img/universities/beijing-forestry.webp",
       "logoNote": null
     },
     {
@@ -42,8 +42,8 @@
       ],
       "language": "Английский",
       "description": "Качественное образование в одном из самых живописных регионов Китая. Программы полностью на английском языке: бакалавриат и магистратура. Учёба в окружении гор Хуаншань — и диплом, признанный в мире.",
-      "url": "https://motivator-edu.ru/universities.html#uni-huangshan",
-      "logo": "https://motivator-edu.ru/assets/img/universities/huangshan.png",
+      "url": "https://ruslanck.github.io/motivator-edu-site/universities.html#uni-huangshan",
+      "logo": "https://ruslanck.github.io/motivator-edu-site/assets/img/universities/huangshan.webp",
       "logoNote": null
     },
     {
@@ -63,7 +63,7 @@
       ],
       "language": "Английский",
       "description": "Один из ведущих языковых вузов Китая с доступной стоимостью обучения. Более 100 программ на английском языке: бакалавриат, магистратура и PhD. Здесь язык становится профессией.",
-      "url": "https://motivator-edu.ru/universities.html#uni-zisu",
+      "url": "https://ruslanck.github.io/motivator-edu-site/universities.html#uni-zisu",
       "logo": null,
       "logoNote": "Официальный логотип не используется: на странице показана монограмма."
     },
@@ -82,7 +82,7 @@
       ],
       "language": "Английский",
       "description": "Классическое педагогическое образование. Программы на английском языке для бакалавриата и магистратуры. Здесь готовят учителей, которых ждут в школах по всему миру.",
-      "url": "https://motivator-edu.ru/universities.html#uni-nanchang",
+      "url": "https://ruslanck.github.io/motivator-edu-site/universities.html#uni-nanchang",
       "logo": null,
       "logoNote": "Официальный логотип не используется: на странице показана монограмма."
     },
@@ -101,8 +101,8 @@
       ],
       "language": "Английский",
       "description": "Качественное образование по доступной цене в одном из самых культурных регионов Китая. Программы на английском языке: бакалавриат и магистратура. Учёба в окружении древних каналов и садов Сучжоу — и диплом, признанный в мире.",
-      "url": "https://motivator-edu.ru/universities.html#uni-jiangsu",
-      "logo": "https://motivator-edu.ru/assets/img/universities/jiangsu-normal.png",
+      "url": "https://ruslanck.github.io/motivator-edu-site/universities.html#uni-jiangsu",
+      "logo": "https://ruslanck.github.io/motivator-edu-site/assets/img/universities/jiangsu-normal.webp",
       "logoNote": null
     },
     {
@@ -120,8 +120,8 @@
       ],
       "language": "Английский",
       "description": "Один из ведущих инженерных вузов региона. Программы на английском языке: бакалавриат и магистратура. Диплом признан Министерством образования Китая и подтверждается в России.",
-      "url": "https://motivator-edu.ru/universities.html#uni-hunan",
-      "logo": "https://motivator-edu.ru/assets/img/universities/hunan-tech.png",
+      "url": "https://ruslanck.github.io/motivator-edu-site/universities.html#uni-hunan",
+      "logo": "https://ruslanck.github.io/motivator-edu-site/assets/img/universities/hunan-tech.webp",
       "logoNote": null
     },
     {
@@ -140,8 +140,8 @@
       ],
       "language": "Английский",
       "description": "Современное ИТ-образование по доступной цене в одном из самых быстроразвивающихся регионов Китая. Программы полностью на английском языке, включая бакалавриат и магистратуру. Учёба в атмосфере технологического прогресса — и диплом, признанный в мире.",
-      "url": "https://motivator-edu.ru/universities.html#uni-neusoft",
-      "logo": "https://motivator-edu.ru/assets/img/universities/chengdu-neusoft.png",
+      "url": "https://ruslanck.github.io/motivator-edu-site/universities.html#uni-neusoft",
+      "logo": "https://ruslanck.github.io/motivator-edu-site/assets/img/universities/chengdu-neusoft.webp",
       "logoNote": null
     },
     {
@@ -162,8 +162,8 @@
       ],
       "language": "Английский",
       "description": "Качественное экономическое образование в одном из ведущих образовательных центров Китая. Более 100 программ полностью на английском языке: бакалавриат, магистратура и PhD. Учёба в Нанкине — городе с богатой историей и сильной академической средой — и диплом, признанный в мире.",
-      "url": "https://motivator-edu.ru/universities.html#uni-nufe",
-      "logo": "https://motivator-edu.ru/assets/img/universities/nanjing-finanse.png",
+      "url": "https://ruslanck.github.io/motivator-edu-site/universities.html#uni-nufe",
+      "logo": "https://ruslanck.github.io/motivator-edu-site/assets/img/universities/nanjing-finanse.webp",
       "logoNote": null
     }
   ]

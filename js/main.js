@@ -147,14 +147,28 @@
       }
       var duration = 1500;
       var start = null;
+      var done = false;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        el.textContent = String(target) + suffix;
+      };
       var step = function (timestamp) {
+        if (done) return;
         if (start === null) start = timestamp;
-        var progress = Math.min((timestamp - start) / duration, 1);
+        var progress = Math.min(Math.max((timestamp - start) / duration, 0), 1);
         var eased = 1 - Math.pow(1 - progress, 3);
         el.textContent = String(Math.round(target * eased)) + suffix;
-        if (progress < 1) window.requestAnimationFrame(step);
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          finish();
+        }
       };
       window.requestAnimationFrame(step);
+      // Страховка: если браузер приостановил анимацию (фоновая вкладка, экономия заряда),
+      // счётчик всё равно покажет итоговое значение.
+      window.setTimeout(finish, duration + 500);
     };
 
     if (!("IntersectionObserver" in window)) {
