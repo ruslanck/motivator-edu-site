@@ -109,3 +109,6 @@
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .archive-tag{background:#f4ead7;color:#614519;font-weight:700;white-space:nowrap;align-self:start}
+
+/* Static catalogue directory on the search page */
+.directory{padding:35px 0 20px}.directory h2{margin:0 0 14px}.directory>.links{display:flex;flex-wrap:wrap;gap:8px 12px;margin:17px 0}.directory>.links a{background:#e9f5fc;border:1px solid #d3e7f4;border-radius:999px;padding:5px 12px;text-decoration:none}.directory .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;list-style:none;padding:0;margin:0}.directory .grid li{display:flex;flex-direction:column;gap:3px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow-wrap:anywhere}.directory .grid li a{font-weight:700}.directory .grid li span{font-size:.86rem;color:var(--muted)}

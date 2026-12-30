@@ -1,5 +1,8 @@
 'use strict';
 const byId=id=>document.getElementById(id);
+const catalogRoot=new URL(document.querySelector('link[rel=canonical]').href).pathname;
+const siteRoot=catalogRoot.replace(/catalog\/$/,'');
+const pageSlug=value=>str(value).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const anonymousUniversity='Организатор набора не раскрывает название вуза';
 const state={tab:'programs',query:'',filters:{},sort:'default',visible:18,data:null,error:false};
 const num=new Intl.NumberFormat('ru-RU');
@@ -64,13 +67,16 @@ function getCatalogIndex(){
   setUnique(nameMap,clean(u.original),u);setUnique(nameMap,clean(u.title),u);
   byKey.set(u.key,u);setUnique(routes,legacyUniversityRoute(u),u);coursesByCampus.set(u.key,[]);
  }
+ const schoolCounts=new Map();
+ for(const u of universities){const s=pageSlug(u.scgCode);schoolCounts.set(s,(schoolCounts.get(s)||0)+1)}
  for(const u of universities){
-  const code=str(u.scgCode), legacy=legacyUniversityRoute(u);
-  // Only a unique identifier can own the canonical route. Legacy names remain aliases
-  // when no other institution has the same normalized name.
-  const path=codeMap.get(code)===u?'#university/code/'+encodeURIComponent(code).replace(/'/g,'%27'):
-   routes.get(legacy)===u?legacy:'#university/record/'+encodeURIComponent(u.key);
-  universityRoutes.set(u.key,path);routes.set(path,u)
+  const code=str(u.scgCode), legacy=legacyUniversityRoute(u),s=pageSlug(code);
+  const suffix=schoolCounts.get(s)>1?'-'+str(u.scgSchoolIds?.[0]||u.id):'';
+  const path=siteRoot+'universities/'+s+suffix+'/';
+  universityRoutes.set(u.key,path);routes.set(path,u);
+  if(routes.get(legacy)===u)routes.set(legacy,u);
+  const codeHash='#university/code/'+encodeURIComponent(code).replace(/'/g,'%27');
+  if(!routes.has(codeHash))routes.set(codeHash,u)
  }
  for(const p of programs){
   byKey.set(p.key,p);setUnique(routes,programRoute(p),p);
@@ -89,11 +95,16 @@ function subjectAreas(u){
  return (Array.isArray(u.programAreas)?u.programAreas:[]).filter(v=>v&&str(v.titleRu)&&safeUrl(v.url))
 }
 function legacyUniversityRoute(u){return '#university/'+encodeURIComponent(clean(u.original||u.title).replaceAll(' ','-'))}
-function programRoute(p){return '#program/'+encodeURIComponent(str(p.id)||p.key)}
+function programRoute(p){return siteRoot+'catalog/programs/'+encodeURIComponent(str(p.id)||p.key)+'/'}
 function routeOf(p){return isUniversity(p)?getCatalogIndex()?.universityRoutes.get(p.key)||legacyUniversityRoute(p):programRoute(p)}
 function recordFromHash(hash){if(!state.data||!/^#(?:program|university)\//.test(hash))return null;
  const routes=getCatalogIndex()?.routes;
  return routes?.get(hash)||routes?.get(hash.replace(/'/g,'%27'))||null}
+function recordFromLocation(){
+ const hashed=recordFromHash(location.hash);if(hashed)return hashed;
+ const routes=getCatalogIndex()?.routes;
+ return routes?.get(location.pathname)||null
+}
 function recordLink(p,text,cls='',attrs=''){if(!p)return '';return '<a href="'+esc(routeOf(p))+'" data-open-record="'+esc(p.key)+'"'+(cls?' class="'+cls+'"':'')+attrs+'>'+text+'</a>'}
 function indexUniversityPrograms(){
  for(const u of state.data.universities){
@@ -337,7 +348,7 @@ function detail(p,fromURL=false,back=false){
   detailTrail=before>=0?detailTrail.slice(0,before+1):[...detailTrail,p]
  }
  if(!fromURL&&location.hash!==hash){
-  const fresh=!wasOpen&&!recordFromHash(location.hash);
+  const fresh=!wasOpen&&!recordFromLocation();
   try{history[fresh?'pushState':'replaceState'](fresh?{...(history.state||{}),motivatorOverlay:true}:history.state,'',hash)}catch{/* The modal works without URL history. */}
  }
  const prev=detailTrail.at(-2);
@@ -348,7 +359,7 @@ function detail(p,fromURL=false,back=false){
  dlg.setAttribute('aria-labelledby','detailTitle');if(!wasOpen)dlg.showModal();
  dlg.scrollTop=0;byId('detailTitle')?.focus({preventScroll:true})
 }
-function syncRoute(){const p=recordFromHash(location.hash);if(p)detail(p,true);else if(byId('detail').open)byId('detail').close()}
+function syncRoute(){const p=recordFromLocation();if(p)detail(p,true);else if(byId('detail').open)byId('detail').close()}
 byId('query').addEventListener('input',e=>{state.query=e.target.value.trim();state.visible=18;render()});
 byId('searchform').addEventListener('submit',e=>{e.preventDefault();byId('results').scrollIntoView({block:'start'});byId('query').blur()});
 byId('facets').addEventListener('input',e=>{const k=e.target.dataset.facet;if(!k)return;state.filters[k]=e.target.validity.valid&&(e.target.type!=='checkbox'||e.target.checked)?e.target.value:'';state.visible=18;render()});
@@ -367,8 +378,8 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('hashchange',syncRoute);window.addEventListener('popstate',syncRoute);
 byId('detail').addEventListener('close',()=>{
- if(recordFromHash(location.hash)){
-  try{if(history.state?.motivatorOverlay)history.back();else history.replaceState(history.state,'',location.pathname+location.search+'#catalog')}catch{}
+ if(recordFromLocation()){
+  try{if(history.state?.motivatorOverlay)history.back();else history.replaceState(history.state,'',catalogRoot+'#catalog')}catch{}
  }
  const from=detailTrigger;detailTrail=[];detailTrigger=null;
  if(from?.isConnected&&from!==document.body)from.focus({preventScroll:true})
@@ -376,7 +387,7 @@ byId('detail').addEventListener('close',()=>{
 byId('close').addEventListener('click',()=>byId('detail').close());
 byId('detail').addEventListener('click',e=>{if(e.target!==byId('detail'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()});
 if(matchMedia('(max-width: 720px)').matches)byId('filters').open=false;
-const loadCatalog=(attempt=0)=>fetch('./catalog.json?v=scg20261230e',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(err=>{if(attempt<2)return new Promise(res=>setTimeout(res,700*(attempt+1))).then(()=>loadCatalog(attempt+1));throw err});loadCatalog().then(data=>{
+const loadCatalog=(attempt=0)=>fetch('./catalog.json?v=scg20261230f',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(err=>{if(attempt<2)return new Promise(res=>setTimeout(res,700*(attempt+1))).then(()=>loadCatalog(attempt+1));throw err});loadCatalog().then(data=>{
  state.data={...data,programs:(data.programs||[]).map((p,i)=>normalize({...data.profiles?.[p.profile],...p},i,'programs')).filter(p=>!archiveStatus(p)),universities:(data.universities||[]).map((p,i)=>normalize(p,i,'universities'))};
  indexUniversityPrograms();MotivatorCompare.init(state.data.programs,{ageText,displayDate,formatPrice});initMatcher();updateSort();updateFilters();render();syncRoute()
 }).catch(()=>{state.error=true;updateFilters();render()});

@@ -35,7 +35,7 @@ DST = os.path.join(SITE, "catalog")
 # Базовый адрес основного сайта (поменяйте при переезде на свой домен)
 BASE = "https://ruslanck.github.io/motivator-edu-site/"
 DEFAULT_SOURCE = "https://motivator-china-catalog.palemast129.chatgpt.site/"
-APP_JS_VERSION = "motivator-4"
+APP_JS_VERSION = "motivator-5"
 FILES = [
     "style.css", "program-admissions.css", "program-compare.css",
     "program-admissions.js", "program-compare.js", "app.js",
@@ -250,7 +250,7 @@ def main():
         with open(current + ".tmp", "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
         os.replace(current + ".tmp", current)
-        print("Программ:", len(obj["programs"]), "Обновите счётчики и метаданные сайта.")
+        print("Программ:", len(obj["programs"]), "Обновите счётчики, затем запустите python tools/build_pages.py.")
         return
 
     # 1. Файлы
